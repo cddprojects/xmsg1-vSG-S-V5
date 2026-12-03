@@ -888,25 +888,25 @@ PAGES["index.html"] = (
 <section class="lp-features">
 <div class="wrap">
 <div class="lp-section-head">
-<p class="eyebrow">Why people use Workpick</p>
-<h2>A clearer read before you chase openings</h2>
-<p>Built like a product landing page — short modules, not a long report.</p>
+<p class="eyebrow">What you get</p>
+<h2>The differences between six ways of working, in plain words</h2>
+<p>Full-time, part-time, hybrid, online, contract, and freelance — compared by hours, CPF status, and where each usually shows up.</p>
 </div>
 <div class="lp-feature-grid">
 <article class="lp-feature">
 <div class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg></div>
-<h3>Side-by-side table</h3>
-<p>Hours, status &amp; CPF, and typical sectors for full-time through freelance in one view.</p>
+<h3>Side-by-side comparison</h3>
+<p>See the six work types next to each other: hours, CPF or MediSave status, and typical sectors.</p>
 </article>
 <article class="lp-feature">
 <div class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-<h3>Setup in plain words</h3>
+<h3>How each type is set up</h3>
 <p>What usually counts as employment, what sits outside it, and when MediSave rules apply.</p>
 </article>
 <article class="lp-feature">
 <div class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 15V9M12 15V7M16 15v-4"/></svg></div>
-<h3>Market context</h3>
-<p>Each note sits against late-2026 MOM figures so the type is not floating in the abstract.</p>
+<h3>Tied to current figures</h3>
+<p>Each note uses late-2026 Ministry of Manpower figures so the comparison stays grounded.</p>
 </article>
 </div>
 </div>
@@ -916,9 +916,9 @@ PAGES["index.html"] = (
 <div class="wrap">
 <div class="lp-section-head lp-section-head-row">
 <div>
-<p class="eyebrow">Comparison module</p>
-<h2>Six work types, one scanner</h2>
-<p>Jump into a type, or scan the table first.</p>
+<p class="eyebrow">Compare the six types</p>
+<h2>Full-time to freelance, side by side</h2>
+<p>Hours, CPF status, and where each work type usually shows up in Singapore.</p>
 </div>
 <div class="lp-chip-row" role="list">
 <a class="lp-chip" href="full-time-work.html">Full-time</a>
@@ -931,7 +931,7 @@ PAGES["index.html"] = (
 </div>
 <div class="lp-panel">
 {compare_table()}
-<p class="lp-note">This table is a scanner, not a job board. Figures describe the national market on 19 November 2026.</p>
+<p class="lp-note">This table compares work types. It is not a job board. Figures describe the national market on 19 November 2026.</p>
 </div>
 </div>
 </section>
@@ -939,16 +939,16 @@ PAGES["index.html"] = (
 <section class="lp-types">
 <div class="wrap">
 <div class="lp-section-head">
-<p class="eyebrow">Pick a lane</p>
-<h2>Open the work type that fits your week</h2>
+<p class="eyebrow">More detail on each type</p>
+<h2>Read one work type in full</h2>
 </div>
 <div class="lp-type-grid">
-<a class="lp-type-card" href="full-time-work.html"><span class="lp-type-tag">01</span><h3>Full-time</h3><p>Standard week, employment + CPF</p><span class="lp-more">View note →</span></a>
-<a class="lp-type-card" href="part-time-work.html"><span class="lp-type-tag">02</span><h3>Part-time</h3><p>Under 35 hours, still employment</p><span class="lp-more">View note →</span></a>
-<a class="lp-type-card" href="hybrid-work.html"><span class="lp-type-tag">03</span><h3>Hybrid</h3><p>Set office days + remote</p><span class="lp-more">View note →</span></a>
-<a class="lp-type-card" href="online-work.html"><span class="lp-type-tag">04</span><h3>Online</h3><p>Remote delivery, mixed status</p><span class="lp-more">View note →</span></a>
-<a class="lp-type-card" href="contract-work.html"><span class="lp-type-tag">05</span><h3>Contract</h3><p>Fixed end date or project</p><span class="lp-more">View note →</span></a>
-<a class="lp-type-card" href="freelance-work.html"><span class="lp-type-tag">06</span><h3>Freelance</h3><p>Outside employment · MediSave</p><span class="lp-more">View note →</span></a>
+<a class="lp-type-card" href="full-time-work.html"><span class="lp-type-tag">01</span><h3>Full-time</h3><p>Standard week, employment + CPF</p><span class="lp-more">Read more →</span></a>
+<a class="lp-type-card" href="part-time-work.html"><span class="lp-type-tag">02</span><h3>Part-time</h3><p>Under 35 hours, still employment</p><span class="lp-more">Read more →</span></a>
+<a class="lp-type-card" href="hybrid-work.html"><span class="lp-type-tag">03</span><h3>Hybrid</h3><p>Set office days + remote</p><span class="lp-more">Read more →</span></a>
+<a class="lp-type-card" href="online-work.html"><span class="lp-type-tag">04</span><h3>Online</h3><p>Remote delivery, mixed status</p><span class="lp-more">Read more →</span></a>
+<a class="lp-type-card" href="contract-work.html"><span class="lp-type-tag">05</span><h3>Contract</h3><p>Fixed end date or project</p><span class="lp-more">Read more →</span></a>
+<a class="lp-type-card" href="freelance-work.html"><span class="lp-type-tag">06</span><h3>Freelance</h3><p>Outside employment · MediSave</p><span class="lp-more">Read more →</span></a>
 </div>
 </div>
 </section>
@@ -956,14 +956,14 @@ PAGES["index.html"] = (
 <section class="lp-steps">
 <div class="wrap lp-steps-grid">
 <div>
-<p class="eyebrow">How to use it</p>
-<h2>Three clicks, then read the ad</h2>
-<p>Workpick does not list vacancies. It helps you recognise the arrangement before you apply.</p>
+<p class="eyebrow">What the comparison covers</p>
+<h2>Three things that differ across the six types</h2>
+<p>Workpick compares arrangements. It does not list job vacancies.</p>
 </div>
 <ol class="lp-step-list">
-<li><strong>Scan the table</strong> — hours, CPF, and where the type shows up.</li>
-<li><strong>Open one note</strong> — setup details for that work type.</li>
-<li><strong>Check the ad</strong> — run the checklist before you reply.</li>
+<li><strong>Hours and shape</strong> — a standard week, fewer hours, office days, remote delivery, or project work.</li>
+<li><strong>CPF or MediSave</strong> — employment contributions versus self-employed rules.</li>
+<li><strong>Where it shows up</strong> — the sectors where each type is most often found.</li>
 </ol>
 </div>
 </section>
@@ -971,13 +971,13 @@ PAGES["index.html"] = (
 <section class="lp-cta">
 <div class="wrap lp-cta-card">
 <div>
-<p class="eyebrow light">Before you apply</p>
-<h2>Use the ad checklist once you have a type in mind</h2>
-<p>Legitimate full-time, part-time, hybrid, online, contract, and freelance posts share a common set of details — and some requests never belong in ordinary hiring.</p>
-<a class="btn btn-primary" href="applying.html">Open the ad checklist</a>
+<p class="eyebrow light">Still comparing?</p>
+<h2>See how the six work types differ</h2>
+<p>Full-time, part-time, hybrid, online, contract, and freelance — hours, CPF status, and typical sectors in one place.</p>
+<a class="btn btn-primary" href="#compare">Back to the comparison</a>
 </div>
 <figure class="lp-cta-photo">
-<img src="images/cta-checklist-desk.webp" width="1152" height="864" alt="Team reviewing work options together at a desk">
+<img src="images/cta-checklist-desk.webp" width="1152" height="864" alt="People comparing work options together at a desk">
 </figure>
 </div>
 </section>

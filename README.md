@@ -1,5 +1,7 @@
-# Fieldnote SG
+# Workpick SG
 
-Plain-language notes on full-time, part-time, hybrid, online, contract, project-based, and freelance work in Singapore, grounded in the latest official labour-market figures.
+Compare-first Singapore work-arrangements guide: full-time, part-time, hybrid, online, contract, and freelance, side by side against official labour figures.
 
-Open `site/index.html` in a browser. The pages are static HTML. `tools/build_site.py` regenerates them from the same copy.
+Open `site/index.html`. Regenerate with `python3 tools/build_site.py`.
+
+A/B variant of the sg-safe series (compare-first direction).

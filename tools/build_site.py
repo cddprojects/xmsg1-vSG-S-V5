@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Fieldnote SG blog as static HTML."""
+"""Build the Workpick SG blog as static HTML."""
 
 import posixpath
 import re
@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parents[1] / "site"
 
 PUBLISHED = "19 November 2026"
 PUBLISHED_ISO = "2026-11-19"
-BYLINE = "Fieldnote desk"
+BYLINE = "Workpick desk"
 
-BRAND = """<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1a365d"/><path d="M9 7h12v18H9z" fill="#eef3f8"/><path d="M12 7v18" stroke="#1a365d" stroke-width="1.6"/><path d="M15 12h5M15 16h5M15 20h3.5" stroke="#1a365d" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="wm">Fieldnote<b>SG</b></span>"""
+BRAND = """<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f3d3e"/><path d="M8 10h6v6H8zm10 0h6v6h-6zM8 20h6v6H8zm10 0h6v6h-6z" fill="#e8f6f1"/></svg></span><span class="wm">Workpick<b>SG</b></span>"""
 
 NAV = [
     ("index.html", "Home", "home"),
@@ -48,7 +48,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">{robots}
-<meta name="theme-color" content="#1a365d">
+<meta name="theme-color" content="#0f3d3e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/sgs-style.css">
 </head>
@@ -58,7 +58,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <a class="brand" href="index.html">{BRAND}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span class="bars"></span></button>
 <ul id="nav-list">{nav_html(current)}</ul>
-<a class="nav-cta" href="market.html">Q3 2026 brief</a>
+<a class="nav-cta" href="#compare">Compare now</a>
 </div></header>
 <main id="main">
 {main}
@@ -66,7 +66,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="index.html">{BRAND}</a>
-<p>Plain-language notes on how people work in Singapore — full-time to freelance — grounded in the latest official labour figures.</p></div>
+<p>Compare six Singapore work arrangements side by side, using the latest official labour figures.</p></div>
 <div><h2>Work types series</h2><ul>
 <li><a href="full-time-work.html">Full-time work</a></li>
 <li><a href="part-time-work.html">Part-time work</a></li>
@@ -82,8 +82,8 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <li><a href="skills.html">SkillsFuture Credit in 2026</a></li>
 <li><a href="articles.html">All articles</a></li>
 </ul></div>
-<div><h2>Fieldnote SG</h2><ul>
-<li><a href="about.html">About Fieldnote</a></li>
+<div><h2>Workpick SG</h2><ul>
+<li><a href="about.html">About Workpick</a></li>
 <li><a href="updates.html">Revision log</a></li>
 <li><a href="contact.html">Contact</a></li>
 <li><a href="privacy.html">Privacy Policy</a></li>
@@ -93,8 +93,8 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 </ul></div>
 </div>
 <div class="legal">
-<p>Fieldnote SG is an independent publication. It is not the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, or an employment agency. It does not list vacancies or place candidates. Figures describe the national market on the date stated, and articles are general information rather than personal advice. ScamShield helpline: 1799.</p>
-<p>&copy; 2026 Fieldnote SG &middot; 22 Orchard Road, #03-01, Singapore 238885 &middot; +65 8396 3756 &middot; hello@fieldnotesg.com</p>
+<p>Workpick SG is an independent publication. It is not the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, or an employment agency. It does not list vacancies or place candidates. Figures describe the national market on the date stated, and articles are general information rather than personal advice. ScamShield helpline: 1799.</p>
+<p>&copy; 2026 Workpick SG &middot; 22 Orchard Road, #03-01, Singapore 238885 &middot; +65 8396 3756 &middot; hello@workpicksg.com</p>
 </div>
 </div></footer>
 <script src="js/sgs-script.js"></script>
@@ -696,7 +696,7 @@ def render_post(p) -> str:
 <p class="badge">{kicker}</p>
 <h1>{p["title"]}</h1>
 <p class="dek">{p["dek"]}</p>
-<div class="byline"><span class="avatar" aria-hidden="true">FN</span><span><span class="author">{BYLINE}</span><span class="meta">{meta_line(p)}</span></span>{outlook}</div>
+<div class="byline"><span class="avatar" aria-hidden="true">WP</span><span><span class="author">{BYLINE}</span><span class="meta">{meta_line(p)}</span></span>{outlook}</div>
 </div>
 <div class="post-hero-art" aria-hidden="true">{card_icon(p)}</div>
 </div></header>
@@ -799,7 +799,7 @@ FAQS = [
     ("What is the difference between contract and freelance work?", "A fixed-term contract is usually employment with an end date, so Employment Act protections and CPF apply while it runs. Freelance work is self-employment under a contract for service, with MediSave and income tax handled under the self-employed rules."),
     ("Can employees ask for hybrid or flexible work?", "Since 1 December 2024, the Tripartite Guidelines on Flexible Work Arrangement Requests set out how employees can make a formal written request. Employers are expected to consider it properly and respond within two months, and may decline on reasonable business grounds."),
     ("Are online job offers that ask for a deposit genuine?", "Genuine employers do not ask workers to pay to start a job. Task-based schemes that ask for deposits to unlock payments are a well-known scam pattern. Suspected scams can be reported to the ScamShield helpline on 1799."),
-    ("How often are the figures on Fieldnote SG updated?", "We review articles when the Ministry of Manpower publishes a new labour market release. Next up: the Labour Market Report for Q3 2026, expected in mid-December 2026."),
+    ("How often are the figures on Workpick SG updated?", "We review articles when the Ministry of Manpower publishes a new labour market release. Next up: the Labour Market Report for Q3 2026, expected in mid-December 2026."),
 ]
 
 
@@ -807,92 +807,106 @@ def faq() -> str:
     return "".join(f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in FAQS)
 
 
+def compare_table() -> str:
+    rows = [
+        ("Full-time", "Standard week", "Employment + CPF", "Public services, care, transport", "full-time-work.html"),
+        ("Part-time", "Under 35 hours", "Still employment + CPF", "Care, transport, essentials", "part-time-work.html"),
+        ("Hybrid", "Set office days", "Employment; flexible-request rules", "Technology, finance", "hybrid-work.html"),
+        ("Online", "Remote delivery", "Employment or freelance", "Tech, professional services", "online-work.html"),
+        ("Contract", "Fixed end date / project", "Employment or fee-based", "Tech, professional services", "contract-work.html"),
+        ("Freelance", "Project by project", "Self-employed MediSave / tax", "Tech, finance, professional", "freelance-work.html"),
+    ]
+    body = []
+    for label, hours, cpf, where, href in rows:
+        body.append(
+            f'<tr><th scope="row"><a href="{href}">{label}</a></th>'
+            f'<td>{hours}</td><td>{cpf}</td><td>{where}</td></tr>'
+        )
+    rows_html = "".join(body)
+    return (
+        '<div class="compare-wrap"><table class="compare-table">'
+        '<thead><tr><th>Arrangement</th><th>Hours / shape</th><th>Status &amp; CPF</th><th>Where it shows up</th></tr></thead>'
+        f'<tbody>{rows_html}</tbody></table></div>'
+    )
+
+
+
 PAGES = {}
 
 PAGES["index.html"] = (
     "home",
-    "Fieldnote SG — six ways Singapore works",
-    "Plain-language notes on full-time, part-time, hybrid, online, contract, and freelance work in Singapore, grounded in the latest Ministry of Manpower figures.",
+    "Workpick SG — compare six Singapore work arrangements",
+    "Compare full-time, part-time, hybrid, online, contract, and freelance work in Singapore side by side, using the latest Ministry of Manpower figures.",
     f"""
-<section class="hero">
-<picture class="hero-media"><source srcset="images/hero-home-sofa.webp" type="image/webp"><img src="images/hero-home-sofa.jpg" alt="A woman working on a laptop while sitting on a sofa in a sunlit living room" width="1152" height="864" fetchpriority="high"></picture>
-<div class="hero-veil">
+<section class="hero hero-compare">
 <div class="wrap hero-stage">
 <div class="hero-copy">
-<p class="brand-hero">Fieldnote SG</p>
+<p class="brand-hero">Workpick SG</p>
 <span class="hero-rule" aria-hidden="true"></span>
-<h1>The six ways<br>Singapore works.</h1>
-<p class="hero-lede">Full-time, part-time, hybrid, online, contract, and freelance — each set against the latest Ministry of Manpower figures.</p>
-<div class="btn-row"><a class="btn btn-primary" href="#explore">See work types</a><a class="btn btn-ghost" href="market.html">Q3 2026 brief</a></div>
+<h1>Compare six work<br>arrangements side by side.</h1>
+<p class="hero-lede">Hours, CPF status, and where each arrangement shows up — so you can pick one to read in depth.</p>
+<div class="btn-row"><a class="btn btn-primary" href="#compare">Open the comparison</a><a class="btn btn-ghost" href="market.html">Q3 2026 context</a></div>
 </div>
-<p class="hero-meta"><span>Updated 19 November 2026</span><span>Ministry of Manpower · CPF · SWDA</span></p>
-</div>
+<p class="hero-meta"><span>Updated 19 November 2026</span><span>MOM · CPF · SWDA</span></p>
 </div>
 </section>
 
-<section class="sources-strip"><div class="wrap">
-<p>Figures also drawn from SkillsFuture / SWDA, TAFEP, and IRAS where those rules apply.</p>
+<section id="compare" class="compare-band"><div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow">Side by side</p><h2>Start with the differences that matter</h2><p>Scan the table first. Then open the arrangement you are actually weighing.</p></div>
+{compare_table()}
 </div></section>
 
 <section id="explore" class="explore"><div class="wrap">
-<div class="sec-head reveal"><p class="eyebrow">Work types</p><h2>Six ways people work</h2><p>Open a row to see where it shows up, how it is usually set up, and one figure that matters now.</p></div>
+<div class="sec-head reveal"><p class="eyebrow">Next step</p><h2>Read one arrangement in full</h2><p>Each note covers where it shows up, how it is set up, and one market figure.</p></div>
 {explorer()}
 </div></section>
 
 <section class="ledger"><div class="wrap ledger-grid">
 <div class="ledger-copy reveal">
-<p class="eyebrow">Market brief</p>
-<h2>Q3 2026 at a glance</h2>
-<p>More jobs overall, steady unemployment, and improved hiring intentions. Resident growth stayed focused on a few sectors.</p>
+<p class="eyebrow">Market context</p>
+<h2>Q3 2026 numbers behind the table</h2>
+<p>Use these figures as context for the comparison — not as a promise about any single role.</p>
 <div class="counters">
 <div><b data-count="2.0" data-suffix="%">2.0%</b><span>Overall unemployment, September</span></div>
 <div><b data-count="27700" data-prefix="+">+27,700</b><span>Employment growth, Q3</span></div>
 <div><b data-count="68600">68,600</b><span>Job vacancies, June</span></div>
 <div><b data-count="42.3" data-suffix="%">42.3%</b><span>Firms expecting to hire</span></div>
 </div>
-<a class="text-link" href="market.html">Read the full market brief{icon("arrow")}</a>
+<a class="text-link" href="market.html">Full market brief{icon("arrow")}</a>
 </div>
 {bar_chart()}
 </div></section>
 
 <section class="sectors"><div class="wrap">
-<div class="sec-head split-head reveal"><div><p class="eyebrow">Industries</p><h2>Where six sectors stand</h2></div><a class="text-link" href="industries.html">All industry notes{icon("arrow")}</a></div>
+<div class="sec-head split-head reveal"><div><p class="eyebrow">Industries</p><h2>Which sectors favour which arrangements</h2></div><a class="text-link" href="industries.html">All industry notes{icon("arrow")}</a></div>
 {sector_cards(INDUSTRY_POSTS)}
 </div></section>
 
 <section class="guides-band"><div class="wrap guides-grid">
 <article class="guide-col reveal">
-<p class="eyebrow">Practical note</p>
+<p class="eyebrow">Before you apply</p>
 <h2>{BY_SLUG["applying.html"]["card_title"]}</h2>
 <p>{BY_SLUG["applying.html"]["dek"]}</p>
-<ul class="ticks"><li>The legal name of the employer</li><li>Hours, workplace, and pay basis</li><li>No charge to apply or interview</li></ul>
-<a class="text-link" href="applying.html">Read the note{icon("arrow")}</a>
+<a class="text-link" href="applying.html">Read the checklist{icon("arrow")}</a>
 </article>
 <article class="guide-col accent reveal">
-<p class="eyebrow">Practical note</p>
+<p class="eyebrow">Before you apply</p>
 <h2>{BY_SLUG["skills.html"]["card_title"]}</h2>
 <p>{BY_SLUG["skills.html"]["dek"]}</p>
-<div class="mini-stats"><div><b>$500</b><span>Opening credit, age 25+</span></div><div><b>$4,000</b><span>Mid-career credit, age 40+</span></div></div>
-<a class="text-link" href="skills.html">Read the note{icon("arrow")}</a>
+<a class="text-link" href="skills.html">Read the credit note{icon("arrow")}</a>
 </article>
-</div></section>
-
-<section class="latest"><div class="wrap">
-<div class="sec-head split-head reveal"><div><p class="eyebrow">Reading list</p><h2>From the work types series</h2></div><a class="text-link" href="articles.html">All articles{icon("arrow")}</a></div>
-{reading_rows(WORK_POSTS)}
 </div></section>
 
 <section class="faq"><div class="wrap faq-grid">
-<div class="reveal"><p class="eyebrow">Quick answers</p><h2>Common questions</h2><p>Short answers from the notes. Each topic is covered in more depth in the series.</p><a class="text-link" href="articles.html">Browse all articles{icon("arrow")}</a></div>
+<div class="reveal"><p class="eyebrow">Quick answers</p><h2>Compare questions, answered short</h2><p>Drawn from the notes. Open an arrangement above for the longer version.</p></div>
 <div class="faq-list">{faq()}</div>
 </div></section>
-
 """,
 )
 
 PAGES["work-options.html"] = (
     "work",
-    "Work types in Singapore | Fieldnote SG",
+    "Work types in Singapore | Workpick SG",
     "A six-part series on full-time, part-time, hybrid, online, contract, and freelance work in Singapore's job market in late 2026.",
     f"""
 <header class="post-head"><div class="wrap">
@@ -920,7 +934,7 @@ PAGES["work-options.html"] = (
 
 PAGES["industries.html"] = (
     "industries",
-    "Industry notes: where Singapore's sectors stand | Fieldnote SG",
+    "Industry notes: where Singapore's sectors stand | Workpick SG",
     "Industry notes on care, technology, finance, professional services, logistics, and public services in Singapore, and the work types each sector advertises.",
     f"""
 <header class="post-head"><div class="wrap">
@@ -945,13 +959,13 @@ def archive_group(title, posts):
 
 PAGES["articles.html"] = (
     "articles",
-    "All articles | Fieldnote SG",
-    "Every article on Fieldnote SG: the quarterly market review, the work types series, industry reports, and practical guides.",
+    "All articles | Workpick SG",
+    "Every article on Workpick SG: the quarterly market review, the work types series, industry reports, and practical guides.",
     f"""
 <header class="post-head"><div class="wrap">
 <p class="eyebrow">Archive</p>
 <h1>All articles</h1>
-<p class="dek">Every article published on Fieldnote SG, grouped by section. All articles were last reviewed on {PUBLISHED}.</p>
+<p class="dek">Every article published on Workpick SG, grouped by section. All articles were last reviewed on {PUBLISHED}.</p>
 </div></header>
 <section class="tight"><div class="wrap narrow">
 {archive_group("Market review", [BY_SLUG["market.html"]])}
@@ -964,8 +978,8 @@ PAGES["articles.html"] = (
 
 PAGES["updates.html"] = (
     "articles",
-    "Revision log | Fieldnote SG",
-    "A record of revisions to Fieldnote SG articles and the official releases behind them.",
+    "Revision log | Workpick SG",
+    "A record of revisions to Workpick SG articles and the official releases behind them.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Revision log</p>
@@ -975,7 +989,7 @@ PAGES["updates.html"] = (
 <section class="tight"><div class="wrap narrow">
 <ul class="log">
 <li><time datetime="2026-11-19">19 November 2026</time>
-<p>Launch of Fieldnote SG, including the quarterly market review, the six-part work types series, six industry reports, and two practical guides.</p>
+<p>Launch of Workpick SG, including the quarterly market review, the six-part work types series, six industry reports, and two practical guides.</p>
 <p>National employment, unemployment, retrenchment, and hiring-intention figures follow MOM's Labour Market Advance Release for the third quarter of 2026 (30 October 2026). Vacancy counts, the entry-level PMET definition, second-quarter retrenchment by sector, and re-entry rates follow the Labour Market Report for the second quarter of 2026 (21 September 2026).</p>
 <p>SkillsFuture Credit amounts, the 1 December 2026 mid-career course change, SWDA's commencement on 1 July 2026, and the Tripartite Guidelines on flexible work requests are drawn from those agencies' public pages.</p>
 <p>Next scheduled review: MOM's Labour Market Report for the third quarter of 2026, expected in mid-December 2026.</p>
@@ -987,31 +1001,31 @@ PAGES["updates.html"] = (
 
 PAGES["about.html"] = (
     "about",
-    "About Fieldnote SG",
-    "Fieldnote SG is an independent Singapore desk on work arrangements and the job market, written from official labour figures.",
+    "About Workpick SG",
+    "Workpick SG is an independent Singapore desk on work arrangements and the job market, written from official labour figures.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">About</p>
-<h1>About Fieldnote SG</h1>
+<h1>About Workpick SG</h1>
 <p class="dek">A plain-language desk on how full-time, part-time, hybrid, online, contract, project-based, and freelance work are faring in Singapore's job market.</p>
 </div></header>
 <section class="tight"><div class="wrap split">
 <div>
 <h2>What we publish</h2>
-<p>Fieldnote SG publishes a quarterly market brief, a six-part series on the main work arrangements, notes on six industries, and practical guides on job advertisements and training credits. Each piece pairs one kind of work with the latest official figures so readers can see how that arrangement is faring right now.</p>
+<p>Workpick SG publishes a quarterly market brief, a six-part series on the main work arrangements, notes on six industries, and practical guides on job advertisements and training credits. Each piece pairs one kind of work with the latest official figures so readers can see how that arrangement is faring right now.</p>
 <h2>How we write</h2>
 <p>Figures come from published releases by the Ministry of Manpower, CPF Board, the Skills and Workforce Development Agency, and other public bodies. Every article lists its sources, carries the date it was last reviewed, and records revisions in the <a href="updates.html">revision log</a>. Corrections are welcome through the <a href="contact.html">contact page</a>.</p>
 </div>
 <div>
 <h2>Independence</h2>
-<p>Fieldnote SG is independent of the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, TAFEP, and any employer. It is not an employment agency.</p>
+<p>Workpick SG is independent of the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, TAFEP, and any employer. It is not an employment agency.</p>
 <ul>
 <li>We do not list vacancies or recruit, screen, or place candidates.</li>
 <li>We do not promise jobs, interviews, or levels of pay, and we do not estimate earnings.</li>
 <li>We do not collect CVs, NRIC numbers, Singpass details, or payments.</li>
 </ul>
 <h2>Contact</h2>
-<p>22 Orchard Road, #03-01, Singapore 238885<br>+65 8396 3756<br>hello@fieldnotesg.com</p>
+<p>22 Orchard Road, #03-01, Singapore 238885<br>+65 8396 3756<br>hello@workpicksg.com</p>
 </div>
 </div></section>
 """,
@@ -1019,8 +1033,8 @@ PAGES["about.html"] = (
 
 PAGES["contact.html"] = (
     "contact",
-    "Contact Fieldnote SG",
-    "Contact Fieldnote SG with corrections, updated figures, or topic suggestions. Fieldnote SG does not accept job applications.",
+    "Contact Workpick SG",
+    "Contact Workpick SG with corrections, updated figures, or topic suggestions. Workpick SG does not accept job applications.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Contact</p>
@@ -1029,7 +1043,7 @@ PAGES["contact.html"] = (
 </div></header>
 <section class="tight"><div class="wrap split">
 <div>
-<p>Submitting the form opens a pre-addressed email in your own mail application, sent to hello@fieldnotesg.com. Nothing is stored on this website, and no NRIC number, Singpass detail, or bank information is needed.</p>
+<p>Submitting the form opens a pre-addressed email in your own mail application, sent to hello@workpicksg.com. Nothing is stored on this website, and no NRIC number, Singpass detail, or bank information is needed.</p>
 <p>Phone: +65 8396 3756<br>22 Orchard Road, #03-01, Singapore 238885</p>
 </div>
 <div>
@@ -1047,21 +1061,21 @@ PAGES["contact.html"] = (
 
 PAGES["thank-you.html"] = (
     "contact",
-    "Thank you | Fieldnote SG",
-    "Thank you for contacting Fieldnote SG.",
+    "Thank you | Workpick SG",
+    "Thank you for contacting Workpick SG.",
     f"""
 <section class="thanks"><div class="wrap narrow">
 <div class="thanks-card">
 <span class="thanks-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></span>
 <p class="eyebrow">Message ready</p>
 <h1>Thanks for writing in</h1>
-<p class="dek">Your message is ready in your email app, addressed to hello@fieldnotesg.com. Once you send it, it reaches the Fieldnote desk directly.</p>
+<p class="dek">Your message is ready in your email app, addressed to hello@workpicksg.com. Once you send it, it reaches the Workpick desk directly.</p>
 <ol class="thanks-steps">
 <li><span class="step-ico">{icon("contract")}</span><div><h2>Email prepared</h2><p>Your mail application opens with the name, topic, and message already filled in.</p></div></li>
 <li><span class="step-ico">{icon("book")}</span><div><h2>Read by our team</h2><p>Corrections and updated figures are checked against the official source before any article is revised.</p></div></li>
 <li><span class="step-ico">{icon("shield")}</span><div><h2>Reply by email</h2><p>Replies go to the email address in your message, and article revisions are recorded in the <a href="updates.html">revision log</a>.</p></div></li>
 </ol>
-<p class="thanks-note">If your mail application did not open, the same message can be sent directly to <a href="mailto:hello@fieldnotesg.com">hello@fieldnotesg.com</a>. Fieldnote SG does not accept job applications or CVs, and never asks for NRIC numbers, Singpass details, or payments.</p>
+<p class="thanks-note">If your mail application did not open, the same message can be sent directly to <a href="mailto:hello@workpicksg.com">hello@workpicksg.com</a>. Workpick SG does not accept job applications or CVs, and never asks for NRIC numbers, Singpass details, or payments.</p>
 <div class="btn-row center"><a class="btn btn-primary" href="index.html">Back to the homepage{icon("arrow")}</a><a class="btn btn-ghost" href="articles.html">All articles</a></div>
 </div>
 </div></section>
@@ -1075,8 +1089,8 @@ PAGES["thank-you.html"] = (
 
 PAGES["disclaimer.html"] = (
     "about",
-    "Disclaimer | Fieldnote SG",
-    "Fieldnote SG publishes general information about Singapore's job market. No employment or income is promised.",
+    "Disclaimer | Workpick SG",
+    "Workpick SG publishes general information about Singapore's job market. No employment or income is promised.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Disclaimer</p>
@@ -1084,7 +1098,7 @@ PAGES["disclaimer.html"] = (
 </div></header>
 <section class="tight"><div class="wrap narrow prose">
 <h2>General information</h2>
-<p>Fieldnote SG publishes general information about Singapore's labour market, industries, training, and work arrangements. It is not an employment agency. It does not publish vacancies and does not recruit, screen, place, or introduce candidates.</p>
+<p>Workpick SG publishes general information about Singapore's labour market, industries, training, and work arrangements. It is not an employment agency. It does not publish vacancies and does not recruit, screen, place, or introduce candidates.</p>
 <h2>No outcome is promised</h2>
 <p>Nothing on this site promises an interview, a job, or any level of income. Hiring, pay, hours, and contract terms differ by employer and change over time. National statistics describe the market at the date cited and do not predict the outcome of any application.</p>
 <h2>Not professional advice</h2>
@@ -1100,8 +1114,8 @@ PAGES["disclaimer.html"] = (
 
 PAGES["privacy.html"] = (
     "about",
-    "Privacy Policy | Fieldnote SG",
-    "How Fieldnote SG handles personal data under Singapore's Personal Data Protection Act 2012.",
+    "Privacy Policy | Workpick SG",
+    "How Workpick SG handles personal data under Singapore's Personal Data Protection Act 2012.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Privacy</p>
@@ -1109,9 +1123,9 @@ PAGES["privacy.html"] = (
 <p class="dek">Last updated: 19 November 2026</p>
 </div></header>
 <section class="tight"><div class="wrap narrow prose">
-<p>Fieldnote SG ("we", "us") handles personal data in line with Singapore's Personal Data Protection Act 2012 (PDPA). This policy explains what happens when you use this website.</p>
+<p>Workpick SG ("we", "us") handles personal data in line with Singapore's Personal Data Protection Act 2012 (PDPA). This policy explains what happens when you use this website.</p>
 <h2>1. Who we are</h2>
-<p>Fieldnote SG is an independent publication about Singapore's job market. It is not an employment agency and does not collect CVs for placement.</p>
+<p>Workpick SG is an independent publication about Singapore's job market. It is not an employment agency and does not collect CVs for placement.</p>
 <h2>2. Personal data we collect</h2>
 <p>The contact form does not send data to our server. It opens an email in your own mail application. A message may include your name, email address, and the content you choose to write. We do not ask for NRIC numbers, Singpass details, one-time passwords, bank details, or passwords.</p>
 <h2>3. Technical data</h2>
@@ -1132,15 +1146,15 @@ PAGES["privacy.html"] = (
 <h2>8. Your rights</h2>
 <p>You may request access to, or correction of, personal data we hold about you, or withdraw consent, by contacting our Data Protection Officer. We may need to verify your identity. If consent is withdrawn, we may be unable to continue handling the enquiry.</p>
 <h2>9. Other websites</h2>
-<p>Links to MOM, SWDA, CPF Board, MyCareersFuture, and other sites lead away from Fieldnote SG. Their privacy practices are their own.</p>
+<p>Links to MOM, SWDA, CPF Board, MyCareersFuture, and other sites lead away from Workpick SG. Their privacy practices are their own.</p>
 <h2>10. Children</h2>
 <p>This site is intended for a general audience and is not directed at children. If you believe a child has sent us personal data, please contact us and we will delete it.</p>
 <h2>11. Changes</h2>
 <p>The current version of this policy is the one on this page, with the date shown above.</p>
 <h2>12. Contact</h2>
 <ul>
-<li>Data Protection Officer, Fieldnote SG</li>
-<li>hello@fieldnotesg.com</li>
+<li>Data Protection Officer, Workpick SG</li>
+<li>hello@workpicksg.com</li>
 <li>+65 8396 3756</li>
 <li>22 Orchard Road, #03-01, Singapore 238885</li>
 </ul>
@@ -1152,8 +1166,8 @@ PAGES["privacy.html"] = (
 
 PAGES["terms.html"] = (
     "about",
-    "Terms of Service | Fieldnote SG",
-    "The terms that apply to the use of the Fieldnote SG website, an independent publication about Singapore's job market.",
+    "Terms of Service | Workpick SG",
+    "The terms that apply to the use of the Workpick SG website, an independent publication about Singapore's job market.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Terms</p>
@@ -1161,11 +1175,11 @@ PAGES["terms.html"] = (
 <p class="dek">Last updated: 20 November 2026</p>
 </div></header>
 <section class="tight"><div class="wrap narrow prose">
-<p>These terms apply to the use of the Fieldnote SG website ("the site"), operated by Fieldnote SG ("we", "us"). Using the site means accepting these terms. Anyone who does not accept them may stop using the site at any time.</p>
+<p>These terms apply to the use of the Workpick SG website ("the site"), operated by Workpick SG ("we", "us"). Using the site means accepting these terms. Anyone who does not accept them may stop using the site at any time.</p>
 <h2>1. About the site</h2>
-<p>Fieldnote SG is an independent publication about Singapore's labour market and the six main ways people work: full-time, part-time, hybrid, online, contract and project-based, and freelance. It is not the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, or any other government body, and it is not affiliated with them.</p>
+<p>Workpick SG is an independent publication about Singapore's labour market and the six main ways people work: full-time, part-time, hybrid, online, contract and project-based, and freelance. It is not the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, or any other government body, and it is not affiliated with them.</p>
 <h2>2. Not an employment agency</h2>
-<p>Fieldnote SG is not an employment agency. It does not publish vacancies, accept job applications or CVs, or recruit, screen, place, or introduce candidates. No fee is charged to read the site, and Fieldnote SG never asks for payment in return for a job, an interview, or a referral.</p>
+<p>Workpick SG is not an employment agency. It does not publish vacancies, accept job applications or CVs, or recruit, screen, place, or introduce candidates. No fee is charged to read the site, and Workpick SG never asks for payment in return for a job, an interview, or a referral.</p>
 <h2>3. General information only</h2>
 <p>Articles are general information and are not legal, financial, tax, or career advice for any individual situation. Nothing on the site promises an interview, a job, or any level of income. Figures describe the national market on the date stated and may have changed since. The <a href="disclaimer.html">Disclaimer</a> explains this in more detail.</p>
 <h2>4. Acceptable use</h2>
@@ -1177,13 +1191,13 @@ PAGES["terms.html"] = (
 <li>send messages that are unlawful, misleading, abusive, or that impersonate another person or organisation.</li>
 </ul>
 <h2>5. Intellectual property</h2>
-<p>Articles, illustrations, layout, and the Fieldnote SG name and logo belong to Fieldnote SG unless stated otherwise. Short quotations with a link back to the original article are welcome. Official statistics remain the property of the agencies that publish them and are credited in each article's sources.</p>
+<p>Articles, illustrations, layout, and the Workpick SG name and logo belong to Workpick SG unless stated otherwise. Short quotations with a link back to the original article are welcome. Official statistics remain the property of the agencies that publish them and are credited in each article's sources.</p>
 <h2>6. Links to other websites</h2>
 <p>The site links to MOM, SWDA, CPF Board, IRAS, MyCareersFuture, and other websites as sources. We do not control those websites and are not responsible for their content, availability, or privacy practices.</p>
 <h2>7. Accuracy and changes to content</h2>
 <p>We take reasonable care to report official figures accurately and record revisions in the <a href="updates.html">revision log</a>. We may update, correct, or remove content at any time without notice.</p>
 <h2>8. Limitation of liability</h2>
-<p>To the extent permitted by law, Fieldnote SG is not liable for any loss or damage arising from the use of, or reliance on, the site or its content, including decisions about employment, training, or finances. The site is provided "as is", and uninterrupted or error-free availability is not guaranteed.</p>
+<p>To the extent permitted by law, Workpick SG is not liable for any loss or damage arising from the use of, or reliance on, the site or its content, including decisions about employment, training, or finances. The site is provided "as is", and uninterrupted or error-free availability is not guaranteed.</p>
 <h2>9. Personal data</h2>
 <p>Personal data is handled under Singapore's Personal Data Protection Act 2012, as set out in the <a href="privacy.html">Privacy Policy</a> and the <a href="pdpa-notice.html">PDPA Notice</a>.</p>
 <h2>10. Changes to these terms</h2>
@@ -1192,8 +1206,8 @@ PAGES["terms.html"] = (
 <p>These terms are governed by the laws of Singapore, and the courts of Singapore have jurisdiction over any dispute arising from them.</p>
 <h2>12. Contact</h2>
 <ul>
-<li>Fieldnote SG</li>
-<li>hello@fieldnotesg.com</li>
+<li>Workpick SG</li>
+<li>hello@workpicksg.com</li>
 <li>+65 8396 3756</li>
 <li>22 Orchard Road, #03-01, Singapore 238885</li>
 </ul>
@@ -1203,8 +1217,8 @@ PAGES["terms.html"] = (
 
 PAGES["pdpa-notice.html"] = (
     "about",
-    "PDPA Notice | Fieldnote SG",
-    "How Fieldnote SG collects, uses, and discloses personal data under Singapore's Personal Data Protection Act 2012.",
+    "PDPA Notice | Workpick SG",
+    "How Workpick SG collects, uses, and discloses personal data under Singapore's Personal Data Protection Act 2012.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Personal data</p>
@@ -1212,9 +1226,9 @@ PAGES["pdpa-notice.html"] = (
 <p class="dek">Last updated: 20 November 2026</p>
 </div></header>
 <section class="tight"><div class="wrap narrow prose">
-<p>This notice is issued under Singapore's Personal Data Protection Act 2012 (PDPA). It sets out the purposes for which Fieldnote SG collects, uses, and discloses personal data, and how individuals can reach our Data Protection Officer. The full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+<p>This notice is issued under Singapore's Personal Data Protection Act 2012 (PDPA). It sets out the purposes for which Workpick SG collects, uses, and discloses personal data, and how individuals can reach our Data Protection Officer. The full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
 <h2>1. Personal data collected</h2>
-<p>Fieldnote SG collects personal data only when someone chooses to contact us. The contact form opens an email in the visitor's own mail application; nothing is sent to our server until that email is sent. A message may include:</p>
+<p>Workpick SG collects personal data only when someone chooses to contact us. The contact form opens an email in the visitor's own mail application; nothing is sent to our server until that email is sent. A message may include:</p>
 <ul>
 <li>name;</li>
 <li>email address;</li>
@@ -1230,17 +1244,17 @@ PAGES["pdpa-notice.html"] = (
 </ul>
 <p>Personal data is not sold, not used for marketing without separate consent, and not used for recruitment or job placement.</p>
 <h2>3. Consent</h2>
-<p>Sending an email to Fieldnote SG means consenting to the collection, use, and disclosure of the personal data in it for the purposes above. Consent may be withdrawn at any time by writing to our Data Protection Officer. If consent is withdrawn, we may be unable to continue handling the enquiry.</p>
+<p>Sending an email to Workpick SG means consenting to the collection, use, and disclosure of the personal data in it for the purposes above. Consent may be withdrawn at any time by writing to our Data Protection Officer. If consent is withdrawn, we may be unable to continue handling the enquiry.</p>
 <h2>4. Disclosure to third parties</h2>
 <p>Personal data is disclosed only to our email service provider as needed to receive and answer messages, where the law requires it, or with consent. Where that provider stores data outside Singapore, we take reasonable steps to ensure a standard of protection comparable to the PDPA.</p>
 <h2>5. Protection and retention</h2>
 <p>We take reasonable security arrangements to protect personal data. Messages are kept only as long as needed to handle the enquiry or as required by law, and are then deleted or anonymised.</p>
 <h2>6. Access and correction</h2>
-<p>Individuals may request access to, or correction of, the personal data Fieldnote SG holds about them. We may need to verify identity before acting on a request and aim to respond within 30 days.</p>
+<p>Individuals may request access to, or correction of, the personal data Workpick SG holds about them. We may need to verify identity before acting on a request and aim to respond within 30 days.</p>
 <h2>7. Data Protection Officer</h2>
 <ul>
-<li>Data Protection Officer, Fieldnote SG</li>
-<li>hello@fieldnotesg.com</li>
+<li>Data Protection Officer, Workpick SG</li>
+<li>hello@workpicksg.com</li>
 <li>+65 8396 3756</li>
 <li>22 Orchard Road, #03-01, Singapore 238885</li>
 </ul>
@@ -1259,8 +1273,8 @@ def main() -> None:
         _, current = CATEGORY_HUB[p["category"]]
         if p["slug"] == "market.html":
             current = "market"
-        write(p["slug"], f'{p["title"]} | Fieldnote SG', p["description"], current, render_post(p))
-    favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1a365d"/><path d="M9 7h12v18H9z" fill="#eef3f8"/><path d="M12 7v18" stroke="#1a365d" stroke-width="1.6"/><path d="M15 12h5M15 16h5M15 20h3.5" stroke="#1a365d" stroke-width="1.5" stroke-linecap="round"/></svg>"""
+        write(p["slug"], f'{p["title"]} | Workpick SG', p["description"], current, render_post(p))
+    favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f3d3e"/><path d="M9 7h12v18H9z" fill="#eef3f8"/><path d="M12 7v18" stroke="#0f3d3e" stroke-width="1.6"/><path d="M15 12h5M15 16h5M15 20h3.5" stroke="#0f3d3e" stroke-width="1.5" stroke-linecap="round"/></svg>"""
     (ROOT / "favicon.svg").write_text(favicon, encoding="utf-8")
     print(f"Wrote site to {ROOT}")
 

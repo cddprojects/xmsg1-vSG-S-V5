@@ -87,9 +87,9 @@
       var el = document.getElementById(id);
       return el ? el.value.trim() : "";
     };
-    var subject = "Fieldnote SG: " + (value("topic") || "message");
+    var subject = "Workpick SG: " + (value("topic") || "message");
     var body = "Name: " + value("name") + "\nEmail: " + value("email") + "\n\n" + value("msg");
-    window.location.href = "mailto:hello@fieldnotesg.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    window.location.href = "mailto:hello@workpicksg.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     setTimeout(function () { window.location.href = form.getAttribute("data-thanks") || "thank-you/"; }, 700);
   });
 })();

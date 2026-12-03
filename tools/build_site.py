@@ -58,7 +58,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <a class="brand" href="index.html">{BRAND}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span class="bars"></span></button>
 <ul id="nav-list">{nav_html(current)}</ul>
-<a class="nav-cta" href="market.html">Read Q3 2026</a>
+<a class="nav-cta" href="market.html">Q3 2026 brief</a>
 </div></header>
 <main id="main">
 {main}
@@ -817,11 +817,11 @@ PAGES["index.html"] = (
 <section class="hero">
 <picture class="hero-media"><source srcset="images/hero-home-sofa.webp" type="image/webp"><img src="images/hero-home-sofa.jpg" alt="A woman working on a laptop while sitting on a sofa in a sunlit living room" width="1152" height="864" fetchpriority="high"></picture>
 <div class="hero-veil">
-<div class="wrap hero-copy reveal">
+<div class="wrap hero-copy">
 <p class="brand-hero">Fieldnote SG</p>
-<h1>A clear read on how people work in Singapore.</h1>
-<p class="hero-lede">Full-time, part-time, hybrid, online, contract, and freelance — explained with the latest Ministry of Manpower figures, without the jargon.</p>
-<div class="btn-row"><a class="btn btn-primary" href="#explore">Browse the six work types{icon("arrow")}</a><a class="btn btn-ghost" href="market.html">Open the Q3 2026 brief</a></div>
+<h1>How people work in Singapore, explained clearly.</h1>
+<p class="hero-lede">Notes on full-time, part-time, hybrid, online, contract, and freelance work — written from the latest Ministry of Manpower figures.</p>
+<div class="btn-row"><a class="btn btn-primary" href="#explore">See work types</a><a class="btn btn-ghost" href="market.html">Q3 2026 brief</a></div>
 </div>
 </div>
 </section>
@@ -831,15 +831,15 @@ PAGES["index.html"] = (
 </div></section>
 
 <section id="explore" class="explore"><div class="wrap">
-<div class="sec-head reveal"><p class="eyebrow">Work types</p><h2>Six arrangements, one stack.</h2><p>Open any line for where it shows up, how it is usually set up, and one figure that matters right now.</p></div>
+<div class="sec-head reveal"><p class="eyebrow">Work types</p><h2>Six ways people work</h2><p>Open a row to see where it shows up, how it is usually set up, and one figure that matters now.</p></div>
 {explorer()}
 </div></section>
 
 <section class="ledger"><div class="wrap ledger-grid">
 <div class="ledger-copy reveal">
 <p class="eyebrow">Market brief</p>
-<h2>Q3 2026, in four lines.</h2>
-<p>More jobs overall, steady unemployment, and hiring intentions that improved — while resident growth stayed concentrated in a handful of sectors.</p>
+<h2>Q3 2026 at a glance</h2>
+<p>More jobs overall, steady unemployment, and improved hiring intentions. Resident growth stayed focused on a few sectors.</p>
 <div class="counters">
 <div><b data-count="2.0" data-suffix="%">2.0%</b><span>Overall unemployment, September</span></div>
 <div><b data-count="27700" data-prefix="+">+27,700</b><span>Employment growth, Q3</span></div>
@@ -852,7 +852,7 @@ PAGES["index.html"] = (
 </div></section>
 
 <section class="sectors"><div class="wrap">
-<div class="sec-head split-head reveal"><div><p class="eyebrow">Industries</p><h2>Where six sectors stand.</h2></div><a class="text-link" href="industries.html">All industry notes{icon("arrow")}</a></div>
+<div class="sec-head split-head reveal"><div><p class="eyebrow">Industries</p><h2>Where six sectors stand</h2></div><a class="text-link" href="industries.html">All industry notes{icon("arrow")}</a></div>
 {sector_cards(INDUSTRY_POSTS)}
 </div></section>
 
@@ -874,12 +874,12 @@ PAGES["index.html"] = (
 </div></section>
 
 <section class="latest"><div class="wrap">
-<div class="sec-head split-head reveal"><div><p class="eyebrow">Reading list</p><h2>From the work types series.</h2></div><a class="text-link" href="articles.html">All articles{icon("arrow")}</a></div>
+<div class="sec-head split-head reveal"><div><p class="eyebrow">Reading list</p><h2>From the work types series</h2></div><a class="text-link" href="articles.html">All articles{icon("arrow")}</a></div>
 {reading_rows(WORK_POSTS)}
 </div></section>
 
 <section class="faq"><div class="wrap faq-grid">
-<div class="reveal"><p class="eyebrow">Quick answers</p><h2>Questions people ask first.</h2><p>Short answers drawn from the notes. Each topic is covered in more depth in the series.</p><a class="text-link" href="articles.html">Browse all articles{icon("arrow")}</a></div>
+<div class="reveal"><p class="eyebrow">Quick answers</p><h2>Common questions</h2><p>Short answers from the notes. Each topic is covered in more depth in the series.</p><a class="text-link" href="articles.html">Browse all articles{icon("arrow")}</a></div>
 <div class="faq-list">{faq()}</div>
 </div></section>
 

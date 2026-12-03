@@ -454,9 +454,9 @@ body{background:#f3f1fb}
 .tile-wide{grid-column:span 4;min-height:180px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem}
 .tone-sky{background:#eaf0ff}
 .tone-sand{background:#fff1e7}
-.tone-ink{background:#17141f;color:#fff;border:0}
-.tone-ink .tile-no,.tone-ink .tile-go{color:#b7b2c7}
-.tone-ink h3,.tone-ink p{color:#fff}
+.tone-lilac{background:#ebe7ff;color:#17141f}
+.tone-lilac .tile-no,.tone-lilac .tile-go{color:#2f3a8f}
+.tone-lilac h3,.tone-lilac p{color:#17141f}
 .tile-no{font:700 .75rem/1 var(--f-body);letter-spacing:.12em;color:#2f3a8f}
 .tile h3{margin:0;font-size:clamp(1.35rem,2vw,1.8rem)}
 .tile-lead{margin:0;color:rgba(255,255,255,.86);max-width:22em}
@@ -468,7 +468,7 @@ body{background:#f3f1fb}
 .tile-facts b{font-weight:700;text-align:right}
 .tile p{margin:0;color:#5c5668;line-height:1.45}
 .tile-go{margin-top:auto;font:700 .88rem/1 var(--f-body);color:#2f3a8f}
-.tile-xl .tile-go,.tone-ink .tile-go{color:#ffd7bf}
+.tile-xl .tile-go{color:#ffd7bf}
 @media(max-width:960px){
   .bento{grid-template-columns:1fr 1fr}
   .tile-xl,.tile-md,.tile-sm,.tile-wide{grid-column:span 1;grid-row:auto}

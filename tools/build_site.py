@@ -909,12 +909,10 @@ PAGES["index.html"] = (
 <span class="tile-go">Read more</span>
 </a>
 
-<a class="tile tile-wide tone-lilac" href="freelance-work.html">
+<a class="tile tile-sm tone-lilac" href="freelance-work.html">
 <span class="tile-no">06</span>
-<div>
 <h3>Freelance</h3>
-<p>Project by project · Self-employed MediSave / tax · Tech, finance, professional</p>
-</div>
+<p><b>Project by project</b> · Self-employed MediSave / tax · Tech, finance, professional</p>
 <span class="tile-go">Read more</span>
 </a>
 </div>

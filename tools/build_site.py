@@ -844,7 +844,7 @@ PAGES["index.html"] = (
 <div class="lp-hero-copy">
 <p class="lp-pill">Singapore work types</p>
 <h1>Compare <span>full-time</span>, <span>part-time</span>, <span>hybrid</span>, <span>online</span>, <span>contract</span> &amp; <span>freelance</span> work in Singapore</h1>
-<p class="lp-lede">See hours, CPF status, and where each type shows up — then open the note that matches how you want to work.</p>
+<p class="lp-lede">See hours, CPF status, and where each type usually shows up — for full-time, part-time, hybrid, online, contract, and freelance work.</p>
 <div class="btn-row">
 <a class="btn btn-primary" href="#compare">Compare the six types</a>
 <a class="btn btn-ghost" href="work-options.html">Browse work types</a>

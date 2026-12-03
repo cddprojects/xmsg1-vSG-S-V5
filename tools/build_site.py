@@ -11,7 +11,7 @@ PUBLISHED = "19 November 2026"
 PUBLISHED_ISO = "2026-11-19"
 BYLINE = "Workpick desk"
 
-BRAND = """<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f3d3e"/><path d="M8 10h6v6H8zm10 0h6v6h-6zM8 20h6v6H8zm10 0h6v6h-6z" fill="#e8f6f1"/></svg></span><span class="wm">Workpick<b>SG</b></span>"""
+BRAND = """<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#1e3a8a"/><path d="M8 10h6v6H8zm10 0h6v6h-6zM8 20h6v6H8zm10 0h6v6h-6z" fill="#dbeafe"/></svg></span><span class="wm">Workpick<b>SG</b></span>"""
 
 NAV = [
     ("index.html", "Home", "home"),
@@ -48,7 +48,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">{robots}
-<meta name="theme-color" content="#0f3d3e">
+<meta name="theme-color" content="#1e3a8a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/sgs-style.css">
 </head>
@@ -58,7 +58,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <a class="brand" href="index.html">{BRAND}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span class="bars"></span></button>
 <ul id="nav-list">{nav_html(current)}</ul>
-<a class="nav-cta" href="#compare">Open tool</a>
+<a class="nav-cta" href="#compare">Compare types</a>
 </div></header>
 <main id="main">
 {main}
@@ -66,7 +66,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="index.html">{BRAND}</a>
-<p>Compare six Singapore work arrangements side by side, using the latest official labour figures.</p></div>
+<p>A Singapore landing guide to full-time, part-time, hybrid, online, contract, and freelance work — compared side by side.</p></div>
 <div><h2>Work types series</h2><ul>
 <li><a href="full-time-work.html">Full-time work</a></li>
 <li><a href="part-time-work.html">Part-time work</a></li>
@@ -838,46 +838,158 @@ PAGES["index.html"] = (
     "Compare full-time, part-time, hybrid, online, contract & freelance work in Singapore | Workpick SG",
     "Side-by-side comparison of full-time, part-time, hybrid, online, contract, and freelance work in Singapore, using the latest MOM and CPF figures.",
     f"""
-<section class="tool-shell">
-<header class="tool-top wrap">
-<div>
-<p class="brand-hero">Workpick SG</p>
+<section class="lp-hero">
+<div class="lp-hero-bg" aria-hidden="true"></div>
+<div class="wrap lp-hero-grid">
+<div class="lp-hero-copy">
+<p class="lp-pill">Singapore work types · Updated 19 Nov 2026</p>
 <h1>Compare <span>full-time</span>, <span>part-time</span>, <span>hybrid</span>, <span>online</span>, <span>contract</span> &amp; <span>freelance</span> work in Singapore</h1>
-<p class="tool-lede">Hours, CPF status, and where each kind of work shows up — in one table.</p>
+<p class="lp-lede">See hours, CPF status, and where each type shows up — then open the note that matches how you want to work.</p>
+<div class="btn-row">
+<a class="btn btn-primary" href="#compare">Compare the six types</a>
+<a class="btn btn-ghost" href="work-options.html">Browse work types</a>
 </div>
-<p class="tool-updated">Data current to 19 Nov 2026 · MOM / CPF</p>
-</header>
+<ul class="lp-hero-points">
+<li>Hours &amp; shape side by side</li>
+<li>CPF / MediSave status called out</li>
+<li>Sourced from MOM &amp; CPF figures</li>
+</ul>
+</div>
+<div class="lp-hero-visual">
+<figure class="lp-photo">
+<img src="images/hero-home-sofa.webp" width="1152" height="864" alt="Someone reviewing work options from home in Singapore">
+</figure>
+<div class="lp-float lp-float-a" aria-hidden="true">
+<p class="lp-float-kicker">Quick peek</p>
+<div class="lp-mini-row"><span>Full-time</span><b>Standard week</b></div>
+<div class="lp-mini-row"><span>Part-time</span><b>Under 35 hrs</b></div>
+<div class="lp-mini-row"><span>Hybrid</span><b>Office + remote</b></div>
+</div>
+<div class="lp-float lp-float-b" aria-hidden="true">
+<span class="lp-dot"></span>
+<p><strong>MOM Q3 2026</strong><br>Resident hiring still clustered in a few sectors</p>
+</div>
+</div>
+</div>
+</section>
 
-<section id="compare" class="tool-panel wrap">
-<div class="tool-filters" role="list">
-<span class="tool-label">Jump to a type</span>
-<a class="tool-chip" href="full-time-work.html">Full-time</a>
-<a class="tool-chip" href="part-time-work.html">Part-time</a>
-<a class="tool-chip" href="hybrid-work.html">Hybrid</a>
-<a class="tool-chip" href="online-work.html">Online</a>
-<a class="tool-chip" href="contract-work.html">Contract</a>
-<a class="tool-chip" href="freelance-work.html">Freelance</a>
+<section class="lp-trust">
+<div class="wrap lp-trust-row">
+<p class="lp-trust-label">Figures referenced from</p>
+<ul>
+<li>Ministry of Manpower</li>
+<li>CPF Board</li>
+<li>SWDA / SkillsFuture</li>
+<li>Tripartite guidelines</li>
+</ul>
 </div>
+</section>
+
+<section class="lp-features">
+<div class="wrap">
+<div class="lp-section-head">
+<p class="eyebrow">Why people use Workpick</p>
+<h2>A clearer read before you chase openings</h2>
+<p>Built like a product landing page — short modules, not a long report.</p>
+</div>
+<div class="lp-feature-grid">
+<article class="lp-feature">
+<div class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg></div>
+<h3>Side-by-side table</h3>
+<p>Hours, status &amp; CPF, and typical sectors for full-time through freelance in one view.</p>
+</article>
+<article class="lp-feature">
+<div class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+<h3>Setup in plain words</h3>
+<p>What usually counts as employment, what sits outside it, and when MediSave rules apply.</p>
+</article>
+<article class="lp-feature">
+<div class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 15V9M12 15V7M16 15v-4"/></svg></div>
+<h3>Market context</h3>
+<p>Each note sits against late-2026 MOM figures so the type is not floating in the abstract.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="compare" class="lp-compare">
+<div class="wrap">
+<div class="lp-section-head lp-section-head-row">
+<div>
+<p class="eyebrow">Comparison module</p>
+<h2>Six work types, one scanner</h2>
+<p>Jump into a type, or scan the table first.</p>
+</div>
+<div class="lp-chip-row" role="list">
+<a class="lp-chip" href="full-time-work.html">Full-time</a>
+<a class="lp-chip" href="part-time-work.html">Part-time</a>
+<a class="lp-chip" href="hybrid-work.html">Hybrid</a>
+<a class="lp-chip" href="online-work.html">Online</a>
+<a class="lp-chip" href="contract-work.html">Contract</a>
+<a class="lp-chip" href="freelance-work.html">Freelance</a>
+</div>
+</div>
+<div class="lp-panel">
 {compare_table()}
-<p class="tool-note">This table is a scanner, not a job board. Figures describe the national market on the date stated.</p>
+<p class="lp-note">This table is a scanner, not a job board. Figures describe the national market on 19 November 2026.</p>
+</div>
+</div>
 </section>
 
-<section class="tool-split wrap">
-<div>
-<p class="eyebrow">Deep dive</p>
-<h2>Need more than the table?</h2>
-<p>Open a work type for the legal setup and the late-2026 market note.</p>
+<section class="lp-types">
+<div class="wrap">
+<div class="lp-section-head">
+<p class="eyebrow">Pick a lane</p>
+<h2>Open the work type that fits your week</h2>
 </div>
-{explorer()}
+<div class="lp-type-grid">
+<a class="lp-type-card" href="full-time-work.html"><span class="lp-type-tag">01</span><h3>Full-time</h3><p>Standard week, employment + CPF</p><span class="lp-more">View note →</span></a>
+<a class="lp-type-card" href="part-time-work.html"><span class="lp-type-tag">02</span><h3>Part-time</h3><p>Under 35 hours, still employment</p><span class="lp-more">View note →</span></a>
+<a class="lp-type-card" href="hybrid-work.html"><span class="lp-type-tag">03</span><h3>Hybrid</h3><p>Set office days + remote</p><span class="lp-more">View note →</span></a>
+<a class="lp-type-card" href="online-work.html"><span class="lp-type-tag">04</span><h3>Online</h3><p>Remote delivery, mixed status</p><span class="lp-more">View note →</span></a>
+<a class="lp-type-card" href="contract-work.html"><span class="lp-type-tag">05</span><h3>Contract</h3><p>Fixed end date or project</p><span class="lp-more">View note →</span></a>
+<a class="lp-type-card" href="freelance-work.html"><span class="lp-type-tag">06</span><h3>Freelance</h3><p>Outside employment · MediSave</p><span class="lp-more">View note →</span></a>
+</div>
+</div>
 </section>
 
-<section class="tool-footer-cta wrap">
+<section class="lp-steps">
+<div class="wrap lp-steps-grid">
 <div>
-<h2>Before you apply</h2>
-<p>Run the ad checklist once you have an arrangement in mind.</p>
+<p class="eyebrow">How to use it</p>
+<h2>Three clicks, then read the ad</h2>
+<p>Workpick does not list vacancies. It helps you recognise the arrangement before you apply.</p>
 </div>
-<a class="btn btn-primary" href="applying.html">Ad checklist</a>
+<ol class="lp-step-list">
+<li><strong>Scan the table</strong> — hours, CPF, and where the type shows up.</li>
+<li><strong>Open one note</strong> — setup details for that work type.</li>
+<li><strong>Check the ad</strong> — run the checklist before you reply.</li>
+</ol>
+</div>
 </section>
+
+<section class="lp-cta">
+<div class="wrap lp-cta-card">
+<div>
+<p class="eyebrow light">Before you apply</p>
+<h2>Use the ad checklist once you have a type in mind</h2>
+<p>Legitimate full-time, part-time, hybrid, online, contract, and freelance posts share a common set of details — and some requests never belong in ordinary hiring.</p>
+<a class="btn btn-primary" href="applying.html">Open the ad checklist</a>
+</div>
+<figure class="lp-cta-photo">
+<img src="images/hero-home-sofa.webp" width="1152" height="864" alt="">
+</figure>
+</div>
+</section>
+
+<section class="lp-faq">
+<div class="wrap faq-grid">
+<div>
+<p class="eyebrow">Common questions</p>
+<h2>Quick answers on CPF, contracts, and hybrid requests</h2>
+</div>
+<div class="faq-list">{faq()}</div>
+</div>
 </section>
 """,
 )
@@ -1252,7 +1364,7 @@ def main() -> None:
         if p["slug"] == "market.html":
             current = "market"
         write(p["slug"], f'{p["title"]} | Workpick SG', p["description"], current, render_post(p))
-    favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f3d3e"/><path d="M9 7h12v18H9z" fill="#eef3f8"/><path d="M12 7v18" stroke="#0f3d3e" stroke-width="1.6"/><path d="M15 12h5M15 16h5M15 20h3.5" stroke="#0f3d3e" stroke-width="1.5" stroke-linecap="round"/></svg>"""
+    favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#1e3a8a"/><path d="M9 7h12v18H9z" fill="#eff6ff"/><path d="M12 7v18" stroke="#1e3a8a" stroke-width="1.6"/><path d="M15 12h5M15 16h5M15 20h3.5" stroke="#1e3a8a" stroke-width="1.5" stroke-linecap="round"/></svg>"""
     (ROOT / "favicon.svg").write_text(favicon, encoding="utf-8")
     print(f"Wrote site to {ROOT}")
 

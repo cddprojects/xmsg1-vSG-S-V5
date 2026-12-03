@@ -951,7 +951,7 @@ PAGES["index.html"] = (
 <div class="wrap bx-band-inner">
 <div>
 <h2>Have a correction or an idea?</h2>
-<p>Use the contact form to send updated figures, questions, or notes for future articles.</p>
+<p>Send updated figures, questions, or notes for future articles.</p>
 </div>
 <a class="btn btn-primary" href="contact.html">Get in touch</a>
 </div>

@@ -11,7 +11,7 @@ PUBLISHED = "19 November 2026"
 PUBLISHED_ISO = "2026-11-19"
 BYLINE = "Workpick desk"
 
-BRAND = """<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111827"/><path d="M8 10h6v6H8zm10 0h6v6h-6zM8 20h6v6H8zm10 0h6v6h-6z" fill="#f8fafc"/></svg></span><span class="wm">Workpick<b>SG</b></span>"""
+BRAND = """<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="12" fill="#2f3a8f"/><path d="M8 10h6v6H8zm10 0h6v6h-6zM8 20h6v6H8zm10 0h6v6h-6z" fill="#eef0ff"/></svg></span><span class="wm">Workpick<b>SG</b></span>"""
 
 NAV = [
     ("index.html", "Home", "home"),
@@ -48,7 +48,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">{robots}
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#2f3a8f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/sgs-style.css">
 </head>
@@ -838,138 +838,128 @@ PAGES["index.html"] = (
     "Compare full-time, part-time, hybrid, online, contract & freelance work in Singapore | Workpick SG",
     "Compare full-time, part-time, hybrid, online, contract, and freelance work in Singapore by hours, CPF status, and where each type usually shows up.",
     f"""
-<section class="studio-hero">
-<div class="studio-hero-mesh" aria-hidden="true"></div>
-<div class="wrap studio-hero-inner">
-<div class="studio-hero-copy">
-<p class="studio-kicker">Workpick SG · Singapore</p>
-<h1>Compare <span>full-time</span>, <span>part-time</span>, <span>hybrid</span>, <span>online</span>, <span>contract</span> &amp; <span>freelance</span> work</h1>
-<p class="studio-lede">The differences that matter: hours and shape, CPF or MediSave status, and where each type usually shows up.</p>
+<section class="bx-hero">
+<div class="bx-blobs" aria-hidden="true"></div>
+<div class="wrap bx-hero-inner">
+<p class="bx-kicker">Workpick SG</p>
+<h1>Compare <span>full-time</span>, <span>part-time</span>, <span>hybrid</span>, <span>online</span>, <span>contract</span> &amp; <span>freelance</span> work in Singapore</h1>
+<p class="bx-lede">Six work types. Three differences: hours, CPF or MediSave status, and where each usually shows up.</p>
 <div class="btn-row">
-<a class="btn btn-primary" href="#compare">See the six differences</a>
+<a class="btn btn-primary" href="#compare">See the differences</a>
 <a class="btn btn-ghost dark" href="work-options.html">Read each work type</a>
 </div>
-</div>
-<div class="studio-hero-stage" aria-hidden="true">
-<div class="studio-orbit">
-<span>01 Full-time</span>
-<span>02 Part-time</span>
-<span>03 Hybrid</span>
-<span>04 Online</span>
-<span>05 Contract</span>
-<span>06 Freelance</span>
-</div>
-<div class="studio-slab">
-<p class="studio-slab-label">Difference lens</p>
-<ul>
-<li><b>Hours</b><span>Week shape</span></li>
-<li><b>Status</b><span>CPF / MediSave</span></li>
-<li><b>Place</b><span>Typical sectors</span></li>
-</ul>
-</div>
-</div>
+<p class="bx-sources"><span>Figures from</span> Ministry of Manpower · CPF Board · SWDA · Tripartite guidelines</p>
 </div>
 </section>
 
-<section class="studio-sources">
-<div class="wrap studio-sources-line">
-<span>Figures from</span>
-<strong>Ministry of Manpower</strong>
-<strong>CPF Board</strong>
-<strong>SWDA</strong>
-<strong>Tripartite guidelines</strong>
-</div>
-</section>
-
-<section id="compare" class="studio-matrix">
+<section id="compare" class="bx-bento">
 <div class="wrap">
-<header class="studio-matrix-head">
-<p class="eyebrow">The comparison</p>
-<h2>Six work types. Three differences.</h2>
-<p>Full-time to freelance — lined up so the gaps are easy to see.</p>
-</header>
-<div class="matrix" role="table" aria-label="Comparison of six Singapore work types">
-<div class="matrix-head" role="row">
-<span role="columnheader">Work type</span>
-<span role="columnheader">Hours / shape</span>
-<span role="columnheader">Status &amp; CPF</span>
-<span role="columnheader">Where it shows up</span>
-</div>
-<a class="matrix-row" role="row" href="full-time-work.html">
-<span class="m-type" role="cell"><i>01</i>Full-time</span>
-<span role="cell" data-label="Hours / shape">Standard week</span>
-<span role="cell" data-label="Status &amp; CPF">Employment + CPF</span>
-<span role="cell" data-label="Where it shows up">Public services, care, transport</span>
-</a>
-<a class="matrix-row" role="row" href="part-time-work.html">
-<span class="m-type" role="cell"><i>02</i>Part-time</span>
-<span role="cell" data-label="Hours / shape">Under 35 hours</span>
-<span role="cell" data-label="Status &amp; CPF">Still employment + CPF</span>
-<span role="cell" data-label="Where it shows up">Care, transport, essentials</span>
-</a>
-<a class="matrix-row" role="row" href="hybrid-work.html">
-<span class="m-type" role="cell"><i>03</i>Hybrid</span>
-<span role="cell" data-label="Hours / shape">Set office days</span>
-<span role="cell" data-label="Status &amp; CPF">Employment; flexible-request rules</span>
-<span role="cell" data-label="Where it shows up">Technology, finance</span>
-</a>
-<a class="matrix-row" role="row" href="online-work.html">
-<span class="m-type" role="cell"><i>04</i>Online</span>
-<span role="cell" data-label="Hours / shape">Remote delivery</span>
-<span role="cell" data-label="Status &amp; CPF">Employment or freelance</span>
-<span role="cell" data-label="Where it shows up">Tech, professional services</span>
-</a>
-<a class="matrix-row" role="row" href="contract-work.html">
-<span class="m-type" role="cell"><i>05</i>Contract</span>
-<span role="cell" data-label="Hours / shape">Fixed end date / project</span>
-<span role="cell" data-label="Status &amp; CPF">Employment or fee-based</span>
-<span role="cell" data-label="Where it shows up">Tech, professional services</span>
-</a>
-<a class="matrix-row" role="row" href="freelance-work.html">
-<span class="m-type" role="cell"><i>06</i>Freelance</span>
-<span role="cell" data-label="Hours / shape">Project by project</span>
-<span role="cell" data-label="Status &amp; CPF">Self-employed MediSave / tax</span>
-<span role="cell" data-label="Where it shows up">Tech, finance, professional</span>
-</a>
-</div>
-<p class="studio-note">This comparison describes work types in the national market. It is not a job board. Figures current to 19 November 2026.</p>
-</div>
-</section>
-
-<section class="studio-lens">
-<div class="wrap">
-<header class="studio-matrix-head">
-<p class="eyebrow">What changes between them</p>
+<header class="bx-head">
+<p class="eyebrow">Bento comparison</p>
 <h2>The differences between six ways of working</h2>
+<p>Each tile shows hours, status, and typical sectors — so the gaps are easy to spot.</p>
 </header>
-<div class="lens-rail">
-<article class="lens-block">
-<span class="lens-no">A</span>
+
+<div class="bento" aria-label="Six work types compared">
+<a class="tile tile-xl" href="full-time-work.html">
+<span class="tile-no">01</span>
+<h3>Full-time</h3>
+<p class="tile-lead">The standard week most resident roles still use.</p>
+<ul class="tile-facts">
+<li><span>Hours</span><b>Standard week</b></li>
+<li><span>Status</span><b>Employment + CPF</b></li>
+<li><span>Where</span><b>Public services, care, transport</b></li>
+</ul>
+<span class="tile-go">Read more</span>
+</a>
+
+<a class="tile tile-md tone-sky" href="part-time-work.html">
+<span class="tile-no">02</span>
+<h3>Part-time</h3>
+<ul class="tile-facts">
+<li><span>Hours</span><b>Under 35 hours</b></li>
+<li><span>Status</span><b>Still employment + CPF</b></li>
+<li><span>Where</span><b>Care, transport, essentials</b></li>
+</ul>
+<span class="tile-go">Read more</span>
+</a>
+
+<a class="tile tile-md tone-sand" href="hybrid-work.html">
+<span class="tile-no">03</span>
+<h3>Hybrid</h3>
+<ul class="tile-facts">
+<li><span>Hours</span><b>Set office days</b></li>
+<li><span>Status</span><b>Employment; flexible-request rules</b></li>
+<li><span>Where</span><b>Technology, finance</b></li>
+</ul>
+<span class="tile-go">Read more</span>
+</a>
+
+<a class="tile tile-sm" href="online-work.html">
+<span class="tile-no">04</span>
+<h3>Online</h3>
+<p><b>Remote delivery</b> · Employment or freelance · Tech &amp; professional services</p>
+<span class="tile-go">Read more</span>
+</a>
+
+<a class="tile tile-sm tone-sky" href="contract-work.html">
+<span class="tile-no">05</span>
+<h3>Contract</h3>
+<p><b>Fixed end date / project</b> · Employment or fee-based · Tech &amp; professional services</p>
+<span class="tile-go">Read more</span>
+</a>
+
+<a class="tile tile-wide tone-ink" href="freelance-work.html">
+<span class="tile-no">06</span>
+<div>
+<h3>Freelance</h3>
+<p>Project by project · Self-employed MediSave / tax · Tech, finance, professional</p>
+</div>
+<span class="tile-go">Read more</span>
+</a>
+</div>
+
+<p class="bx-note">This page compares work types. It is not a job board. Figures current to 19 November 2026.</p>
+</div>
+</section>
+
+<section class="bx-diff">
+<div class="wrap">
+<header class="bx-head">
+<p class="eyebrow">Three differences</p>
+<h2>What changes from full-time to freelance</h2>
+</header>
+<div class="diff-row">
+<article>
+<span>A</span>
 <h3>Hours and shape</h3>
-<p>A standard week, under 35 hours, set office days, remote delivery, a fixed end date, or project-by-project work.</p>
+<p>Standard week, under 35 hours, office days, remote delivery, fixed end date, or project-by-project work.</p>
 </article>
-<article class="lens-block">
-<span class="lens-no">B</span>
+<article>
+<span>B</span>
 <h3>CPF or MediSave</h3>
-<p>Most employed roles use CPF. Freelance work usually sits outside employment and follows self-employed MediSave rules.</p>
+<p>Employed roles usually use CPF. Freelance work sits outside employment and follows self-employed MediSave rules.</p>
 </article>
-<article class="lens-block">
-<span class="lens-no">C</span>
+<article>
+<span>C</span>
 <h3>Where it shows up</h3>
-<p>Public services and care lean full-time and part-time. Technology, finance, and professional services lean hybrid, online, contract, and freelance.</p>
+<p>Care and public services lean full-time and part-time. Tech, finance, and professional services lean hybrid, online, contract, and freelance.</p>
 </article>
 </div>
 </div>
 </section>
 
-<section class="studio-strip">
-<div class="wrap studio-strip-inner">
-<p>Want the longer note for one type?</p>
-<a class="btn btn-primary" href="work-options.html">Open the work types series</a>
+<section class="bx-band">
+<div class="wrap bx-band-inner">
+<div>
+<h2>Want the longer note for one type?</h2>
+<p>Open the work types series for setup details on each arrangement.</p>
+</div>
+<a class="btn btn-primary" href="work-options.html">Open work types</a>
 </div>
 </section>
 
-<section class="studio-faq">
+<section class="bx-faq">
 <div class="wrap faq-grid">
 <div>
 <p class="eyebrow">Common questions</p>
@@ -1351,7 +1341,7 @@ def main() -> None:
         if p["slug"] == "market.html":
             current = "market"
         write(p["slug"], f'{p["title"]} | Workpick SG', p["description"], current, render_post(p))
-    favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111827"/><path d="M9 7h12v18H9z" fill="#f8fafc"/><path d="M12 7v18" stroke="#111827" stroke-width="1.6"/><path d="M15 12h5M15 16h5M15 20h3.5" stroke="#111827" stroke-width="1.5" stroke-linecap="round"/></svg>"""
+    favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="12" fill="#2f3a8f"/><path d="M9 7h12v18H9z" fill="#eef0ff"/><path d="M12 7v18" stroke="#2f3a8f" stroke-width="1.6"/><path d="M15 12h5M15 16h5M15 20h3.5" stroke="#2f3a8f" stroke-width="1.5" stroke-linecap="round"/></svg>"""
     (ROOT / "favicon.svg").write_text(favicon, encoding="utf-8")
     print(f"Wrote site to {ROOT}")
 

@@ -876,12 +876,12 @@ PAGES["index.html"] = (
 <section class="lp-trust">
 <div class="wrap lp-trust-row">
 <p class="lp-trust-label">Figures referenced from</p>
-<ul>
-<li>Ministry of Manpower</li>
-<li>CPF Board</li>
-<li>SWDA / SkillsFuture</li>
-<li>Tripartite guidelines</li>
-</ul>
+<div class="lp-trust-chips" role="list">
+<span class="lp-trust-chip" role="listitem">Ministry of Manpower</span>
+<span class="lp-trust-chip" role="listitem">CPF Board</span>
+<span class="lp-trust-chip" role="listitem">SWDA / SkillsFuture</span>
+<span class="lp-trust-chip" role="listitem">Tripartite guidelines</span>
+</div>
 </div>
 </section>
 

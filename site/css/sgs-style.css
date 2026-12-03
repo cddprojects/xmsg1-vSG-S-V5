@@ -462,9 +462,8 @@ textarea{min-height:140px;resize:vertical}
 .lp-trust{padding:1.1rem 0;background:#fff;border-block:1px solid var(--line)}
 .lp-trust-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}
 .lp-trust-label{margin:0;font:700 .72rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
-.lp-trust ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
-.lp-trust li{margin:0;padding:.55rem .9rem;border-radius:999px;background:var(--sky-soft);color:var(--navy);font:700 .82rem/1 var(--f-body);display:inline-flex;align-items:center;line-height:1;min-height:2.2rem;box-sizing:border-box}
-.lp-trust li+li{margin-top:0}
+.lp-trust-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:0;padding:0}
+.lp-trust-chip{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:.55rem .9rem;border-radius:999px;background:var(--sky-soft);color:var(--navy);font:700 .82rem/1 var(--f-body);min-height:2.2rem;box-sizing:border-box;white-space:nowrap}
 
 .lp-features,.lp-types,.lp-steps,.lp-faq{background:var(--bg)}
 .lp-section-head{max-width:40rem;margin:0 0 2rem}

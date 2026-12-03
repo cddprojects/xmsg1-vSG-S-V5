@@ -16,42 +16,34 @@
     onScroll();
   }
 
-  var tablist = document.querySelector('[role="tablist"]');
-  if (tablist) {
-    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-    var select = function (tab) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  var stack = document.querySelector(".type-stack");
+  if (stack) {
+    stack.addEventListener("toggle", function (e) {
+      var row = e.target;
+      if (!row.open) return;
+      stack.querySelectorAll("details.type-row").forEach(function (other) {
+        if (other !== row) other.open = false;
       });
-    };
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { select(tab); });
-      tab.addEventListener("keydown", function (e) {
-        var next = null;
-        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[(i + 1) % tabs.length];
-        if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
-        if (e.key === "Home") next = tabs[0];
-        if (e.key === "End") next = tabs[tabs.length - 1];
-        if (next) { e.preventDefault(); select(next); next.focus(); }
-      });
-    });
-  }
-
-  var slider = document.querySelector(".slider");
-  if (slider) {
-    document.querySelectorAll(".slide-btn").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var card = slider.querySelector(".post-card");
-        var step = card ? card.getBoundingClientRect().width + 24 : 320;
-        slider.scrollBy({ left: step * Number(b.dataset.dir), behavior: "smooth" });
-      });
-    });
+    }, true);
   }
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    var reveals = document.querySelectorAll(".reveal");
+    if (reveals.length) {
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          rio.unobserve(entry.target);
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -40px 0px" });
+      reveals.forEach(function (el) { rio.observe(el); });
+    }
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
   var counters = document.querySelectorAll("[data-count]");
   if (counters.length && "IntersectionObserver" in window && !reduce) {
     var format = function (el, v) {
@@ -66,7 +58,7 @@
         io.unobserve(entry.target);
         var el = entry.target, end = parseFloat(el.dataset.count), start = performance.now();
         var tick = function (now) {
-          var t = Math.min(1, (now - start) / 1200);
+          var t = Math.min(1, (now - start) / 1100);
           format(el, end * (1 - Math.pow(1 - t, 3)));
           if (t < 1) requestAnimationFrame(tick);
         };
@@ -95,9 +87,9 @@
       var el = document.getElementById(id);
       return el ? el.value.trim() : "";
     };
-    var subject = "WorkNest SG: " + (value("topic") || "message");
+    var subject = "Fieldnote SG: " + (value("topic") || "message");
     var body = "Name: " + value("name") + "\nEmail: " + value("email") + "\n\n" + value("msg");
-    window.location.href = "mailto:support@worknestsg.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    window.location.href = "mailto:hello@fieldnotesg.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     setTimeout(function () { window.location.href = form.getAttribute("data-thanks") || "thank-you/"; }, 700);
   });
 })();

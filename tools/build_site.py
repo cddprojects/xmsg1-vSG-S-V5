@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the WorkNest SG blog as static HTML."""
+"""Build the Fieldnote SG blog as static HTML."""
 
 import posixpath
 import re
@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parents[1] / "site"
 
 PUBLISHED = "19 November 2026"
 PUBLISHED_ISO = "2026-11-19"
-BYLINE = "WorkNest SG Editorial"
+BYLINE = "Fieldnote desk"
 
-BRAND = """<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#0e4d45"/><path d="M7 17 16 8l9 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 16v8h10v-8" fill="#fff"/><circle cx="16" cy="20" r="2.2" fill="#f0643c"/></svg></span><span class="wm">WorkNest<b>SG</b></span>"""
+BRAND = """<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1a365d"/><path d="M9 7h12v18H9z" fill="#eef3f8"/><path d="M12 7v18" stroke="#1a365d" stroke-width="1.6"/><path d="M15 12h5M15 16h5M15 20h3.5" stroke="#1a365d" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="wm">Fieldnote<b>SG</b></span>"""
 
 NAV = [
     ("index.html", "Home", "home"),
@@ -48,7 +48,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">{robots}
-<meta name="theme-color" content="#0e4d45">
+<meta name="theme-color" content="#1a365d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/sgs-style.css">
 </head>
@@ -58,7 +58,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <a class="brand" href="index.html">{BRAND}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span class="bars"></span></button>
 <ul id="nav-list">{nav_html(current)}</ul>
-<a class="nav-cta" href="market.html">Q3 2026 review</a>
+<a class="nav-cta" href="market.html">Read Q3 2026</a>
 </div></header>
 <main id="main">
 {main}
@@ -66,7 +66,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="index.html">{BRAND}</a>
-<p>An independent Singapore blog on full-time, part-time, hybrid, online, contract, project-based, and freelance work, written from the latest official labour figures.</p></div>
+<p>Plain-language notes on how people work in Singapore — full-time to freelance — grounded in the latest official labour figures.</p></div>
 <div><h2>Work types series</h2><ul>
 <li><a href="full-time-work.html">Full-time work</a></li>
 <li><a href="part-time-work.html">Part-time work</a></li>
@@ -82,9 +82,9 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <li><a href="skills.html">SkillsFuture Credit in 2026</a></li>
 <li><a href="articles.html">All articles</a></li>
 </ul></div>
-<div><h2>WorkNest SG</h2><ul>
-<li><a href="about.html">About the blog</a></li>
-<li><a href="updates.html">Editor's log</a></li>
+<div><h2>Fieldnote SG</h2><ul>
+<li><a href="about.html">About Fieldnote</a></li>
+<li><a href="updates.html">Revision log</a></li>
 <li><a href="contact.html">Contact</a></li>
 <li><a href="privacy.html">Privacy Policy</a></li>
 <li><a href="pdpa-notice.html">PDPA Notice</a></li>
@@ -93,8 +93,8 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 </ul></div>
 </div>
 <div class="legal">
-<p>WorkNest SG is an independent publication. It is not the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, or an employment agency. It does not list vacancies or place candidates. Figures describe the national market on the date stated, and articles are general information rather than personal advice. ScamShield helpline: 1799.</p>
-<p>&copy; 2026 WorkNest SG &middot; 22 Orchard Road, #03-01, Singapore 238885 &middot; +65 8396 3756 &middot; support@worknestsg.com</p>
+<p>Fieldnote SG is an independent publication. It is not the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, or an employment agency. It does not list vacancies or place candidates. Figures describe the national market on the date stated, and articles are general information rather than personal advice. ScamShield helpline: 1799.</p>
+<p>&copy; 2026 Fieldnote SG &middot; 22 Orchard Road, #03-01, Singapore 238885 &middot; +65 8396 3756 &middot; hello@fieldnotesg.com</p>
 </div>
 </div></footer>
 <script src="js/sgs-script.js"></script>
@@ -200,9 +200,9 @@ def post(**kw):
 post(
     slug="market.html",
     category="Market review",
-    title="Singapore's job market in the third quarter of 2026: more jobs, unevenly spread",
-    card_title="Singapore's job market in Q3 2026: more jobs, unevenly spread",
-    dek="Employment grew faster than in the spring, unemployment held at 2.0%, and hiring intentions recovered. Underneath, resident hiring was concentrated in a handful of sectors.",
+    title="Singapore's job market in Q3 2026: more jobs, but not everywhere",
+    card_title="Q3 2026: more jobs overall, a narrower resident story",
+    dek="Employment rose faster than in spring, unemployment stayed at 2.0%, and hiring intentions picked up. The quieter part: resident hiring stayed concentrated in a few sectors.",
     description="A review of Singapore's labour market in the third quarter of 2026: employment, unemployment, retrenchment, vacancies, and where resident hiring was concentrated.",
     figures=[("+27,700", "Total employment growth, third quarter 2026"), ("2.0%", "Overall unemployment, September 2026"), ("68,600", "Job vacancies in June 2026"), ("42.3%", "Firms expecting to hire, September poll")],
     body="""
@@ -232,9 +232,9 @@ post(
     slug="full-time-work.html",
     category="Work types",
     series=1,
-    title="Full-time work in Singapore: where hiring is holding at the end of 2026",
-    card_title="Full-time work: where hiring is holding",
-    dek="Full-time employment remains the backbone of resident jobs. This year, which sectors are doing the hiring matters as much as how much hiring there is.",
+    title="Full-time work in Singapore: where hiring is still holding",
+    card_title="Full-time work: where hiring still holds",
+    dek="Full-time work is still how most residents are employed. In 2026, which sectors are hiring matters as much as how many openings there are.",
     description="Where full-time hiring is holding in Singapore in late 2026, which sectors have become more selective, and how a full-time role is usually structured.",
     figures=[("+27,700", "Total employment growth, third quarter 2026"), ("4,500", "Financial services vacancies in June, from 5,800"), ("4,400", "Information and communications vacancies in June, from 5,300")],
     body="""
@@ -265,9 +265,9 @@ post(
     slug="part-time-work.html",
     category="Work types",
     series=2,
-    title="Part-time work in Singapore: hours, CPF, and the sectors still hiring",
-    card_title="Part-time work: hours, CPF, and who is hiring",
-    dek="Part-time work has a clear legal definition in Singapore, and in 2026 it is concentrated in the same sectors that are supporting resident employment.",
+    title="Part-time work in Singapore: hours, CPF, and where the roles are",
+    card_title="Part-time work: hours, CPF, and where to look",
+    dek="Part-time work is clearly defined under Singapore law. In 2026, most of those hours sit in the same sectors still supporting resident employment.",
     description="How part-time work is defined under Singapore's Employment Act, how CPF applies, and where part-time hours are concentrated in late 2026.",
     figures=[("Under 35", "Contracted hours a week for a part-time employee"), ("$50", "Monthly wage above which CPF applies"), ("$500", "Monthly wage up to which only the employer share is paid")],
     body="""
@@ -297,9 +297,9 @@ post(
     slug="hybrid-work.html",
     category="Work types",
     series=3,
-    title="Hybrid work in Singapore: office-day arrangements in a selective market",
-    card_title="Hybrid work in a selective market",
-    dek="Hybrid has become standard language in technology and finance advertising. In 2026, that language sits in a market with fewer openings.",
+    title="Hybrid work in Singapore: office days in a tighter market",
+    card_title="Hybrid work when openings are tighter",
+    dek='"Hybrid" shows up constantly in technology and finance ads. In 2026, those ads sit in a market with fewer openings.',
     description="How hybrid work is usually arranged in Singapore, where it is most common, and how the Tripartite Guidelines on flexible work requests apply.",
     figures=[("1 Dec 2024", "Tripartite flexible-work request guidelines took effect"), ("2 months", "Time an employer has to respond to a formal request"), ("4,500", "Financial services vacancies in June, from 5,800")],
     body="""
@@ -329,9 +329,9 @@ post(
     slug="online-work.html",
     category="Work types",
     series=4,
-    title="Online work in Singapore: how remote roles are being advertised in 2026",
-    card_title="Online work: how remote roles are advertised",
-    dek="There is no official count of online jobs in Singapore. The closest guide is the sector data — and the warnings about online job scams.",
+    title="Online work in Singapore: how remote roles are advertised now",
+    card_title="Online work: reading remote job ads carefully",
+    dek="Singapore does not publish an official count of online jobs. The closest guide is sector data — plus the warnings about online job scams.",
     description="How online and remote work is advertised in Singapore in late 2026, where it appears, and how it differs from hybrid work and from online job scams.",
     figures=[("4,400", "Information and communications vacancies in June, from 5,300"), ("720", "Information and communications retrenchments, second quarter"), ("1799", "ScamShield helpline")],
     body="""
@@ -361,9 +361,9 @@ post(
     slug="contract-work.html",
     category="Work types",
     series=5,
-    title="Contract and project-based work in Singapore: reading the terms in a restructuring year",
-    card_title="Contract and project work in a restructuring year",
-    dek="Fixed-term and project-based roles are common in technology and professional services. With reorganisation driving most retrenchments, the terms of those contracts matter more.",
+    title="Contract and project work in Singapore: reading the terms carefully",
+    card_title="Contract work when firms are reorganising",
+    dek="Fixed-term and project roles are common in technology and professional services. With reorganisation behind most retrenchments, the wording of those contracts matters more.",
     description="How contract and project-based work is structured in Singapore, where it is common in late 2026, and which contract terms usually appear.",
     figures=[("72.1%", "Share of second-quarter retrenchments due to reorganisation"), ("31,700", "Entry-level PMET vacancies in June"), ("4,800", "Retrenchments in the third quarter")],
     body="""
@@ -393,9 +393,9 @@ post(
     slug="freelance-work.html",
     category="Work types",
     series=6,
-    title="Freelance work in Singapore: project work, CPF, and tax outside employment",
-    card_title="Freelance work: project work outside employment",
-    dek="Freelancing fits a market in which firms want defined pieces of work without adding headcount. It also comes with its own rules on CPF, tax, and contracts.",
+    title="Freelance work in Singapore: projects, CPF, and tax outside employment",
+    card_title="Freelance work: projects outside employment",
+    dek="Freelancing suits firms that want defined pieces of work without adding headcount. It also comes with its own CPF, tax, and contract rules.",
     description="How freelance work fits Singapore's job market in late 2026, how self-employed CPF and tax apply, and what freelance agreements usually cover.",
     figures=[("1 Jan 2025", "Platform Workers Act took effect"), ("72.1%", "Share of second-quarter retrenchments due to reorganisation"), ("42.3%", "Firms expecting to hire, September poll")],
     body="""
@@ -437,9 +437,9 @@ def industry_post(slug, title, card_title, dek, description, outlook, work_types
 
 industry_post(
     "industry-care.html",
-    "Care and community jobs in Singapore: steady resident demand in late 2026",
-    "Care and community: steady resident demand",
-    "Health and social services remained one of the main sources of resident employment growth, with full-time and part-time shift work at the centre.",
+    "Care and community jobs in Singapore: steady resident demand",
+    "Care and community: demand that is holding",
+    "Health and social services stayed among the main sources of resident employment growth, with full-time and part-time shift work at the centre.",
     "Health and social services hiring in Singapore in late 2026: steady resident demand, shift-based full-time and part-time roles, and registration requirements.",
     ("steady", "Steady"),
     "full-time and part-time shift work",
@@ -459,9 +459,9 @@ industry_post(
 
 industry_post(
     "industry-technology.html",
-    "Technology jobs in Singapore: hiring continues, on tighter terms",
-    "Technology: hiring continues, on tighter terms",
-    "Information and communications vacancies fell by June and resident growth slowed in the third quarter. Hybrid, online, contract, and freelance roles remain part of the mix.",
+    "Technology jobs in Singapore: hiring continues, with tighter terms",
+    "Technology: still hiring, more carefully",
+    "Information and communications vacancies fell by June, and resident growth slowed in Q3. Hybrid, online, contract, and freelance roles are still part of the mix.",
     "Information and communications hiring in Singapore in late 2026: fewer vacancies, slower resident growth, and how hybrid, online, contract, and freelance roles are advertised.",
     ("cautious", "Cautious"),
     "hybrid, online, contract, and freelance",
@@ -481,9 +481,9 @@ industry_post(
 
 industry_post(
     "industry-finance.html",
-    "Finance jobs in Singapore: fewer vacancies, more selective hiring",
-    "Finance: fewer vacancies, more selective hiring",
-    "Financial services recorded one of the two largest vacancy declines by June, and resident employment growth slowed in the third quarter.",
+    "Finance jobs in Singapore: fewer vacancies, more selective ads",
+    "Finance: fewer openings, more selective ads",
+    "Financial services saw one of the two largest vacancy declines by June, and resident employment growth slowed in Q3.",
     "Financial services hiring in Singapore in late 2026: fewer vacancies, more restructuring, and how full-time and hybrid roles are being advertised.",
     ("cautious", "Cautious"),
     "full-time and hybrid",
@@ -503,9 +503,9 @@ industry_post(
 
 industry_post(
     "industry-professional.html",
-    "Professional services jobs in Singapore: a cooler quarter after earlier gains",
-    "Professional services: cooler after earlier gains",
-    "Legal, accounting, consulting, and engineering services added resident jobs in the second quarter, then slowed in the third. Project-based contracts are a large part of the picture.",
+    "Professional services in Singapore: cooler after earlier gains",
+    "Professional services: cooler after a stronger spring",
+    "Legal, accounting, consulting, and engineering services added resident jobs in Q2, then slowed in Q3. Project-based contracts remain a big part of the picture.",
     "Professional services hiring in Singapore in late 2026: resident gains in the second quarter, slower growth in the third, and the role of project-based contracts.",
     ("mixed", "Mixed"),
     "project-based contracts, hybrid, and some freelance",
@@ -524,9 +524,9 @@ industry_post(
 
 industry_post(
     "industry-logistics.html",
-    "Logistics, transport, and manufacturing jobs in Singapore: a split picture",
-    "Logistics and industry: a split picture",
-    "Transport and storage supported resident employment growth. Manufacturing's growth was mostly non-resident, alongside higher retrenchments.",
+    "Logistics, transport, and manufacturing: a split picture",
+    "Logistics and industry: two different stories",
+    "Transport and storage supported resident employment growth. Manufacturing growth was mostly non-resident, with higher retrenchments alongside it.",
     "Logistics, transport, and manufacturing hiring in Singapore in late 2026: resident growth in transport and storage, non-resident growth in manufacturing.",
     ("mixed", "Mixed"),
     "full-time and part-time site and shift work",
@@ -546,9 +546,9 @@ industry_post(
 
 industry_post(
     "industry-public.html",
-    "Public and essential services jobs in Singapore: where resident growth is concentrated",
-    "Public and essential services: where growth is concentrated",
-    "Public administration and education led resident employment growth in the third quarter. Hiring here tends to follow schemes and recruitment windows.",
+    "Public and essential services: where resident growth is concentrated",
+    "Public and essential services: where growth is clustered",
+    "Public administration and education led resident employment growth in Q3. Hiring here often follows schemes and recruitment windows.",
     "Public administration, education, and essential services hiring in Singapore in late 2026, and how scheme-based recruitment works.",
     ("steady", "Steady"),
     "full-time schemes, with some part-time",
@@ -569,9 +569,9 @@ industry_post(
 post(
     slug="applying.html",
     category="Practical guide",
-    title="What a genuine job advertisement in Singapore usually includes",
-    card_title="What a genuine job advertisement usually includes",
-    dek="Whether the role is full-time, part-time, hybrid, online, contract, or freelance, legitimate postings share a common set of details. Some requests never belong in ordinary hiring.",
+    title="What a genuine Singapore job advertisement usually includes",
+    card_title="Spotting a genuine job advertisement",
+    dek="Whatever the work type, genuine postings share a few basics. Some requests never belong in ordinary hiring.",
     description="What a genuine Singapore job advertisement usually contains, where applications are sent, and which requests fall outside ordinary hiring.",
     figures=[("1799", "ScamShield helpline"), ("1.48", "Vacancies per unemployed person, June 2026")],
     body="""
@@ -606,9 +606,9 @@ post(
 post(
     slug="skills.html",
     category="Practical guide",
-    title="SkillsFuture Credit at the end of 2026: amounts, the 1 December change, and the AI course list",
-    card_title="SkillsFuture Credit in 2026: what changes on 1 December",
-    dek="Credit amounts are unchanged, but the mid-career course list expands from 1 December, and SWDA has published a public catalogue of AI-related courses.",
+    title="SkillsFuture Credit in late 2026: amounts, the 1 December change, and the AI course list",
+    card_title="SkillsFuture Credit: what changes on 1 December 2026",
+    dek="The credit amounts stay the same. From 1 December the mid-career course list expands, and SWDA has published a public catalogue of AI-related courses.",
     description="SkillsFuture Credit amounts in late 2026, the 1 December 2026 expansion of the mid-career course list, and SWDA's AI course catalogue.",
     figures=[("$500", "Opening SkillsFuture Credit, citizens aged 25 and above"), ("$4,000", "Mid-career credit, citizens aged 40 and above"), ("1 Dec 2026", "Mid-career course list expands")],
     body="""
@@ -696,7 +696,7 @@ def render_post(p) -> str:
 <p class="badge">{kicker}</p>
 <h1>{p["title"]}</h1>
 <p class="dek">{p["dek"]}</p>
-<div class="byline"><span class="avatar" aria-hidden="true">WN</span><span><span class="author">{BYLINE}</span><span class="meta">{meta_line(p)}</span></span>{outlook}</div>
+<div class="byline"><span class="avatar" aria-hidden="true">FN</span><span><span class="author">{BYLINE}</span><span class="meta">{meta_line(p)}</span></span>{outlook}</div>
 </div>
 <div class="post-hero-art" aria-hidden="true">{card_icon(p)}</div>
 </div></header>
@@ -730,22 +730,23 @@ WORK_DATA = [
 
 
 def explorer() -> str:
-    tabs, panels = [], []
+    rows = []
     for i, ((label, where, setup, fig, cap), p) in enumerate(zip(WORK_DATA, WORK_POSTS)):
-        sel = "true" if i == 0 else "false"
-        tabs.append(f'<button role="tab" id="tab-{i}" aria-controls="panel-{i}" aria-selected="{sel}" tabindex="{0 if i == 0 else -1}">{icon(WORK_ICON[i])}<span>{label}</span></button>')
-        hidden = "" if i == 0 else " hidden"
-        panels.append(f"""<div class="panel" role="tabpanel" id="panel-{i}" aria-labelledby="tab-{i}"{hidden}>
-<div class="panel-main">
-<p class="badge">Part {i + 1} of 6</p>
-<h3>{p["title"]}</h3>
+        open_attr = " open" if i == 0 else ""
+        rows.append(f"""<details class="type-row"{open_attr}>
+<summary>
+<span class="type-num">{i + 1:02d}</span>
+<span class="type-label">{icon(WORK_ICON[i])}<span>{label}</span></span>
+<span class="type-fig"><b>{fig}</b></span>
+</summary>
+<div class="type-body">
 <p>{p["dek"]}</p>
-<dl class="facts"><div><dt>Where it is most visible</dt><dd>{where}</dd></div><div><dt>How it is usually set up</dt><dd>{setup}</dd></div></dl>
-<a class="btn btn-primary" href="{p["slug"]}">Read the {label.lower()} article{icon("arrow")}</a>
+<dl class="facts"><div><dt>Where it shows up</dt><dd>{where}</dd></div><div><dt>How it is usually set up</dt><dd>{setup}</dd></div></dl>
+<p class="type-cap">{cap}. Source: Ministry of Manpower and CPF Board.</p>
+<a class="text-link" href="{p["slug"]}">Read the {label.lower()} note{icon("arrow")}</a>
 </div>
-<div class="panel-fig"><span class="panel-ico">{icon(WORK_ICON[i])}</span><b>{fig}</b><span>{cap}</span><small>Source: Ministry of Manpower and CPF Board</small></div>
-</div>""")
-    return f'<div class="explorer"><div class="tabs" role="tablist" aria-label="Work types">{"".join(tabs)}</div>{"".join(panels)}</div>'
+</details>""")
+    return f'<div class="type-stack" aria-label="Work types">{"".join(rows)}</div>'
 
 
 def bar_chart() -> str:
@@ -771,11 +772,26 @@ def sector_cards(posts) -> str:
         sector, headline = p["card_title"].split(": ", 1)
         cls, label = p["outlook"]
         items.append(
-            f'<a class="sector-card" href="{p["slug"]}"><span class="sector-ico">{icon(SECTOR_ICON[p["slug"]])}</span>'
-            f'<span class="pill {cls}">{label}</span><h3>{sector}</h3><p>{headline[0].upper() + headline[1:]}.</p>'
-            f'<span class="more">Read the report{icon("arrow")}</span></a>'
+            f'<a class="sector-row" href="{p["slug"]}"><span class="sector-ico">{icon(SECTOR_ICON[p["slug"]])}</span>'
+            f'<span class="sector-copy"><span class="pill {cls}">{label}</span><h3>{sector}</h3>'
+            f'<p>{headline[0].upper() + headline[1:]}.</p></span>'
+            f'<span class="more">Open note{icon("arrow")}</span></a>'
         )
-    return f'<div class="sector-grid">{"".join(items)}</div>'
+    return f'<div class="sector-list">{"".join(items)}</div>'
+
+
+def reading_rows(posts) -> str:
+    items = []
+    for p in posts:
+        kicker = p["category"]
+        if p.get("series"):
+            kicker = f"Work types · Part {p['series']}"
+        items.append(
+            f'<a class="read-row" href="{p["slug"]}"><span class="read-kicker">{kicker}</span>'
+            f'<h3>{p["card_title"]}</h3><p>{p["dek"]}</p>'
+            f'<span class="meta">{reading_minutes(p["body"])} min read · Continue{icon("arrow")}</span></a>'
+        )
+    return f'<div class="reading-list">{"".join(items)}</div>'
 
 
 FAQS = [
@@ -783,7 +799,7 @@ FAQS = [
     ("What is the difference between contract and freelance work?", "A fixed-term contract is usually employment with an end date, so Employment Act protections and CPF apply while it runs. Freelance work is self-employment under a contract for service, with MediSave and income tax handled under the self-employed rules."),
     ("Can employees ask for hybrid or flexible work?", "Since 1 December 2024, the Tripartite Guidelines on Flexible Work Arrangement Requests set out how employees can make a formal written request. Employers are expected to consider it properly and respond within two months, and may decline on reasonable business grounds."),
     ("Are online job offers that ask for a deposit genuine?", "Genuine employers do not ask workers to pay to start a job. Task-based schemes that ask for deposits to unlock payments are a well-known scam pattern. Suspected scams can be reported to the ScamShield helpline on 1799."),
-    ("How often are the figures on WorkNest SG updated?", "Articles are reviewed when the Ministry of Manpower publishes a new labour market release. The next is the Labour Market Report for the third quarter of 2026, expected in mid-December 2026."),
+    ("How often are the figures on Fieldnote SG updated?", "We review articles when the Ministry of Manpower publishes a new labour market release. Next up: the Labour Market Report for Q3 2026, expected in mid-December 2026."),
 ]
 
 
@@ -795,82 +811,75 @@ PAGES = {}
 
 PAGES["index.html"] = (
     "home",
-    "Full-time, part-time, hybrid, online, contract and freelance work in Singapore | WorkNest SG",
-    "An independent Singapore blog on full-time, part-time, hybrid, online, contract, project-based, and freelance work, written from the latest official labour market figures.",
+    "Fieldnote SG — a clear read on work in Singapore",
+    "Plain-language notes on full-time, part-time, hybrid, online, contract, and freelance work in Singapore, grounded in the latest Ministry of Manpower figures.",
     f"""
-<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy">
-<p class="eyebrow-chip"><span class="dot"></span>Updated 19 November 2026 &middot; Singapore</p>
-<h1><span>Full-time</span>, <span>part-time</span>, <span>hybrid</span>, <span>online</span>, <span>contract</span> &amp; <span>freelance</span> work in Singapore</h1>
-<p class="hero-lede">Clear, sourced articles on how each kind of work is faring in Singapore's job market, written from the latest Ministry of Manpower figures.</p>
-<div class="chips">{"".join(f'<a class="chip" href="{p["slug"]}">{icon(WORK_ICON[i])}{WORK_DATA[i][0]}</a>' for i, p in enumerate(WORK_POSTS))}</div>
-<div class="btn-row"><a class="btn btn-primary" href="#explore">Six work types, compared{icon("arrow")}</a><a class="btn btn-ghost" href="market.html">Q3 2026 market review</a></div>
+<section class="hero">
+<picture class="hero-media"><source srcset="images/hero-home-sofa.webp" type="image/webp"><img src="images/hero-home-sofa.jpg" alt="A woman working on a laptop while sitting on a sofa in a sunlit living room" width="1152" height="864" fetchpriority="high"></picture>
+<div class="hero-veil">
+<div class="wrap hero-copy reveal">
+<p class="brand-hero">Fieldnote SG</p>
+<h1>A clear read on how people work in Singapore.</h1>
+<p class="hero-lede">Full-time, part-time, hybrid, online, contract, and freelance — explained with the latest Ministry of Manpower figures, without the jargon.</p>
+<div class="btn-row"><a class="btn btn-primary" href="#explore">Browse the six work types{icon("arrow")}</a><a class="btn btn-ghost" href="market.html">Open the Q3 2026 brief</a></div>
 </div>
-<div class="hero-art">
-<picture><source srcset="images/hero-home-sofa.webp" type="image/webp"><img src="images/hero-home-sofa.jpg" alt="A woman working on a laptop while sitting on a sofa in a sunlit living room" width="1152" height="864" fetchpriority="high"></picture>
-<div class="float f1"><b>2.0%</b><span>Unemployment, Sep 2026</span></div>
-<div class="float f2"><b>+27,700</b><span>Jobs added in Q3 2026</span></div>
-<div class="float f3"><span class="ring">{icon("trend")}</span><span><b>42.3%</b> of firms expect to hire</span></div>
 </div>
-</div></section>
+</section>
 
 <section class="sources-strip"><div class="wrap">
-<span>Figures cited from</span><ul><li>Ministry of Manpower</li><li>CPF Board</li><li>SkillsFuture / SWDA</li><li>TAFEP</li><li>IRAS</li></ul>
+<p>Updated 19 November 2026. Figures cited from Ministry of Manpower, CPF Board, SkillsFuture / SWDA, TAFEP, and IRAS.</p>
 </div></section>
 
 <section id="explore" class="explore"><div class="wrap">
-<div class="sec-head center"><p class="eyebrow">Work types explorer</p><h2>Six ways of working, side by side</h2><p>Where each arrangement shows up in today's market, how it is usually set up, and one figure that matters.</p></div>
+<div class="sec-head reveal"><p class="eyebrow">Work types</p><h2>Six arrangements, one stack.</h2><p>Open any line for where it shows up, how it is usually set up, and one figure that matters right now.</p></div>
 {explorer()}
 </div></section>
 
-<section class="numbers"><div class="wrap numbers-grid">
-<div class="numbers-copy">
-<p class="eyebrow light">Market snapshot</p>
-<h2>The third quarter of 2026 in numbers</h2>
-<p>More jobs overall, steady unemployment, and recovering hiring intentions, with resident growth concentrated in a handful of sectors.</p>
+<section class="ledger"><div class="wrap ledger-grid">
+<div class="ledger-copy reveal">
+<p class="eyebrow">Market brief</p>
+<h2>Q3 2026, in four lines.</h2>
+<p>More jobs overall, steady unemployment, and hiring intentions that improved — while resident growth stayed concentrated in a handful of sectors.</p>
 <div class="counters">
 <div><b data-count="2.0" data-suffix="%">2.0%</b><span>Overall unemployment, September</span></div>
 <div><b data-count="27700" data-prefix="+">+27,700</b><span>Employment growth, Q3</span></div>
 <div><b data-count="68600">68,600</b><span>Job vacancies, June</span></div>
 <div><b data-count="42.3" data-suffix="%">42.3%</b><span>Firms expecting to hire</span></div>
 </div>
-<a class="btn btn-light" href="market.html">Read the market review{icon("arrow")}</a>
+<a class="text-link" href="market.html">Read the full market brief{icon("arrow")}</a>
 </div>
 {bar_chart()}
 </div></section>
 
 <section class="sectors"><div class="wrap">
-<div class="sec-head split-head"><div><p class="eyebrow">Industry reports</p><h2>How six sectors are hiring</h2></div><a class="text-link" href="industries.html">All industry reports{icon("arrow")}</a></div>
+<div class="sec-head split-head reveal"><div><p class="eyebrow">Industries</p><h2>Where six sectors stand.</h2></div><a class="text-link" href="industries.html">All industry notes{icon("arrow")}</a></div>
 {sector_cards(INDUSTRY_POSTS)}
 </div></section>
 
 <section class="guides-band"><div class="wrap guides-grid">
-<div class="guide-feature">
-<span class="guide-ico">{icon("shield")}</span>
-<p class="eyebrow">Practical guide</p>
+<article class="guide-col reveal">
+<p class="eyebrow">Practical note</p>
 <h2>{BY_SLUG["applying.html"]["card_title"]}</h2>
 <p>{BY_SLUG["applying.html"]["dek"]}</p>
 <ul class="ticks"><li>The legal name of the employer</li><li>Hours, workplace, and pay basis</li><li>No charge to apply or interview</li></ul>
-<a class="btn btn-primary" href="applying.html">Read the guide{icon("arrow")}</a>
-</div>
-<div class="guide-feature alt-card">
-<span class="guide-ico">{icon("book")}</span>
-<p class="eyebrow">Practical guide</p>
+<a class="text-link" href="applying.html">Read the note{icon("arrow")}</a>
+</article>
+<article class="guide-col accent reveal">
+<p class="eyebrow">Practical note</p>
 <h2>{BY_SLUG["skills.html"]["card_title"]}</h2>
 <p>{BY_SLUG["skills.html"]["dek"]}</p>
 <div class="mini-stats"><div><b>$500</b><span>Opening credit, age 25+</span></div><div><b>$4,000</b><span>Mid-career credit, age 40+</span></div></div>
-<a class="btn btn-ghost" href="skills.html">Read the guide{icon("arrow")}</a>
-</div>
+<a class="text-link" href="skills.html">Read the note{icon("arrow")}</a>
+</article>
 </div></section>
 
 <section class="latest"><div class="wrap">
-<div class="sec-head split-head"><div><p class="eyebrow">Latest articles</p><h2>From the work types series</h2></div>
-<div class="slider-nav"><button type="button" class="slide-btn" data-dir="-1" aria-label="Previous articles">{icon("arrow")}</button><button type="button" class="slide-btn" data-dir="1" aria-label="Next articles">{icon("arrow")}</button></div></div>
-<div class="slider" tabindex="0" aria-label="Work types articles">{"".join(card(p) for p in WORK_POSTS)}</div>
+<div class="sec-head split-head reveal"><div><p class="eyebrow">Reading list</p><h2>From the work types series.</h2></div><a class="text-link" href="articles.html">All articles{icon("arrow")}</a></div>
+{reading_rows(WORK_POSTS)}
 </div></section>
 
 <section class="faq"><div class="wrap faq-grid">
-<div><p class="eyebrow">Common questions</p><h2>Quick answers on work arrangements</h2><p>Short answers drawn from the articles. Each topic is covered in more depth in the series.</p><a class="text-link" href="articles.html">Browse all articles{icon("arrow")}</a></div>
+<div class="reveal"><p class="eyebrow">Quick answers</p><h2>Questions people ask first.</h2><p>Short answers drawn from the notes. Each topic is covered in more depth in the series.</p><a class="text-link" href="articles.html">Browse all articles{icon("arrow")}</a></div>
 <div class="faq-list">{faq()}</div>
 </div></section>
 
@@ -879,17 +888,17 @@ PAGES["index.html"] = (
 
 PAGES["work-options.html"] = (
     "work",
-    "Work types in Singapore: full-time, part-time, hybrid, online, contract and freelance | WorkNest SG",
-    "A six-part series on full-time, part-time, hybrid, online, contract and project-based, and freelance work in Singapore's job market in late 2026.",
+    "Work types in Singapore | Fieldnote SG",
+    "A six-part series on full-time, part-time, hybrid, online, contract, and freelance work in Singapore's job market in late 2026.",
     f"""
 <header class="post-head"><div class="wrap">
 <p class="eyebrow">Series · Six parts</p>
-<h1>Work types in Singapore</h1>
-<p class="dek">A six-part series on how full-time, part-time, hybrid, online, contract, and freelance work are faring in Singapore's job market at the end of 2026.</p>
+<h1>Six ways people work in Singapore</h1>
+<p class="dek">A straight read on how full-time, part-time, hybrid, online, contract, and freelance work are faring at the end of 2026.</p>
 </div></header>
 <section class="tight"><div class="wrap">
 <div class="tablewrap"><table>
-<thead><tr><th>Work type</th><th>Where it is most visible</th><th>How it is usually structured</th></tr></thead>
+<thead><tr><th>Work type</th><th>Where it shows up</th><th>How it is usually structured</th></tr></thead>
 <tbody>
 <tr><td><a href="full-time-work.html">Full-time</a></td><td>Public services, care, and transport, where resident employment is growing.</td><td>Contract of service around a standard week, with leave, notice, and CPF.</td></tr>
 <tr><td><a href="part-time-work.html">Part-time</a></td><td>Care, transport, and essential services.</td><td>Fewer than 35 contracted hours a week; still employment.</td></tr>
@@ -900,24 +909,24 @@ PAGES["work-options.html"] = (
 </tbody>
 </table></div>
 {explorer()}
-<div class="post-grid-cards spaced">{"".join(card(p) for p in WORK_POSTS)}</div>
+<div class="spaced">{reading_rows(WORK_POSTS)}</div>
 </div></section>
 """,
 )
 
 PAGES["industries.html"] = (
     "industries",
-    "Industry reports: how Singapore's sectors are hiring | WorkNest SG",
-    "Industry reports on care, technology, finance, professional services, logistics, and public services in Singapore, and the work types each sector advertises.",
+    "Industry notes: where Singapore's sectors stand | Fieldnote SG",
+    "Industry notes on care, technology, finance, professional services, logistics, and public services in Singapore, and the work types each sector advertises.",
     f"""
 <header class="post-head"><div class="wrap">
-<p class="eyebrow">Industry reports</p>
-<h1>How six sectors are hiring</h1>
-<p class="dek">Each report covers one sector's latest figures and the work arrangements most often advertised there, from full-time and part-time shift work to hybrid, contract, and freelance roles.</p>
+<p class="eyebrow">Industry notes</p>
+<h1>Where six sectors stand</h1>
+<p class="dek">Each note covers one sector's latest figures and the work arrangements most often advertised there.</p>
 </div></header>
 <section class="tight"><div class="wrap">
 {sector_cards(INDUSTRY_POSTS)}
-<p class="hub-note">Outlook labels summarise the latest official data for each sector. See the <a href="market.html">quarterly market review</a> for the national picture.</p>
+<p class="hub-note">Outlook labels summarise the latest official data for each sector. See the <a href="market.html">Q3 2026 market brief</a> for the national picture.</p>
 </div></section>
 """,
 )
@@ -932,13 +941,13 @@ def archive_group(title, posts):
 
 PAGES["articles.html"] = (
     "articles",
-    "All articles | WorkNest SG",
-    "Every article on WorkNest SG: the quarterly market review, the work types series, industry reports, and practical guides.",
+    "All articles | Fieldnote SG",
+    "Every article on Fieldnote SG: the quarterly market review, the work types series, industry reports, and practical guides.",
     f"""
 <header class="post-head"><div class="wrap">
 <p class="eyebrow">Archive</p>
 <h1>All articles</h1>
-<p class="dek">Every article published on WorkNest SG, grouped by section. All articles were last reviewed on {PUBLISHED}.</p>
+<p class="dek">Every article published on Fieldnote SG, grouped by section. All articles were last reviewed on {PUBLISHED}.</p>
 </div></header>
 <section class="tight"><div class="wrap narrow">
 {archive_group("Market review", [BY_SLUG["market.html"]])}
@@ -951,18 +960,18 @@ PAGES["articles.html"] = (
 
 PAGES["updates.html"] = (
     "articles",
-    "Editor's log | WorkNest SG",
-    "A record of revisions to WorkNest SG articles and the official releases behind them.",
+    "Revision log | Fieldnote SG",
+    "A record of revisions to Fieldnote SG articles and the official releases behind them.",
     """
 <header class="post-head"><div class="wrap narrow">
-<p class="eyebrow">Editor's log</p>
+<p class="eyebrow">Revision log</p>
 <h1>Revisions and the releases behind them</h1>
 <p class="dek">Articles are revised when an official release changes the picture. Each entry records what changed and why.</p>
 </div></header>
 <section class="tight"><div class="wrap narrow">
 <ul class="log">
 <li><time datetime="2026-11-19">19 November 2026</time>
-<p>Launch of the blog, including the quarterly market review, the six-part work types series, six industry reports, and two practical guides.</p>
+<p>Launch of Fieldnote SG, including the quarterly market review, the six-part work types series, six industry reports, and two practical guides.</p>
 <p>National employment, unemployment, retrenchment, and hiring-intention figures follow MOM's Labour Market Advance Release for the third quarter of 2026 (30 October 2026). Vacancy counts, the entry-level PMET definition, second-quarter retrenchment by sector, and re-entry rates follow the Labour Market Report for the second quarter of 2026 (21 September 2026).</p>
 <p>SkillsFuture Credit amounts, the 1 December 2026 mid-career course change, SWDA's commencement on 1 July 2026, and the Tripartite Guidelines on flexible work requests are drawn from those agencies' public pages.</p>
 <p>Next scheduled review: MOM's Labour Market Report for the third quarter of 2026, expected in mid-December 2026.</p>
@@ -974,31 +983,31 @@ PAGES["updates.html"] = (
 
 PAGES["about.html"] = (
     "about",
-    "About WorkNest SG",
-    "WorkNest SG is an independent Singapore blog on work arrangements and the job market, written from official labour figures.",
+    "About Fieldnote SG",
+    "Fieldnote SG is an independent Singapore desk on work arrangements and the job market, written from official labour figures.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">About</p>
-<h1>About WorkNest SG</h1>
-<p class="dek">An independent blog on how full-time, part-time, hybrid, online, contract, project-based, and freelance work are faring in Singapore's job market.</p>
+<h1>About Fieldnote SG</h1>
+<p class="dek">A plain-language desk on how full-time, part-time, hybrid, online, contract, project-based, and freelance work are faring in Singapore's job market.</p>
 </div></header>
 <section class="tight"><div class="wrap split">
 <div>
 <h2>What we publish</h2>
-<p>WorkNest SG publishes a quarterly review of Singapore's labour market, a series on the main work arrangements, reports on six industries, and practical guides on job advertisements and training credits. Each piece looks at one kind of work alongside the latest official figures, so readers can see how that arrangement is faring in today's market.</p>
-<h2>Editorial standards</h2>
-<p>Figures are taken from published releases by the Ministry of Manpower, CPF Board, the Skills and Workforce Development Agency, and other public bodies, and each article lists its sources. Articles carry the date they were last reviewed, and revisions are recorded in the <a href="updates.html">editor's log</a>. Corrections are welcome through the <a href="contact.html">contact page</a>.</p>
+<p>Fieldnote SG publishes a quarterly market brief, a six-part series on the main work arrangements, notes on six industries, and practical guides on job advertisements and training credits. Each piece pairs one kind of work with the latest official figures so readers can see how that arrangement is faring right now.</p>
+<h2>How we write</h2>
+<p>Figures come from published releases by the Ministry of Manpower, CPF Board, the Skills and Workforce Development Agency, and other public bodies. Every article lists its sources, carries the date it was last reviewed, and records revisions in the <a href="updates.html">revision log</a>. Corrections are welcome through the <a href="contact.html">contact page</a>.</p>
 </div>
 <div>
 <h2>Independence</h2>
-<p>WorkNest SG is independent of the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, TAFEP, and any employer. It is not an employment agency.</p>
+<p>Fieldnote SG is independent of the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, TAFEP, and any employer. It is not an employment agency.</p>
 <ul>
 <li>We do not list vacancies or recruit, screen, or place candidates.</li>
 <li>We do not promise jobs, interviews, or levels of pay, and we do not estimate earnings.</li>
 <li>We do not collect CVs, NRIC numbers, Singpass details, or payments.</li>
 </ul>
 <h2>Contact</h2>
-<p>22 Orchard Road, #03-01, Singapore 238885<br>+65 8396 3756<br>support@worknestsg.com</p>
+<p>22 Orchard Road, #03-01, Singapore 238885<br>+65 8396 3756<br>hello@fieldnotesg.com</p>
 </div>
 </div></section>
 """,
@@ -1006,17 +1015,17 @@ PAGES["about.html"] = (
 
 PAGES["contact.html"] = (
     "contact",
-    "Contact WorkNest SG",
-    "Contact WorkNest SG with corrections, updated figures, or topic suggestions. WorkNest SG does not accept job applications.",
+    "Contact Fieldnote SG",
+    "Contact Fieldnote SG with corrections, updated figures, or topic suggestions. Fieldnote SG does not accept job applications.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Contact</p>
-<h1>Contact Us</h1>
-<p class="dek">We welcome corrections, updated figures, and suggestions for future articles. Job applications and CVs should be sent directly to employers; we are unable to forward them.</p>
+<h1>Say hello</h1>
+<p class="dek">Send corrections, updated figures, or ideas for future notes. Job applications and CVs should be sent directly to employers; we are unable to forward them.</p>
 </div></header>
 <section class="tight"><div class="wrap split">
 <div>
-<p>Submitting the form opens a pre-addressed email in your own mail application, sent to support@worknestsg.com. Nothing is stored on this website, and no NRIC number, Singpass detail, or bank information is needed.</p>
+<p>Submitting the form opens a pre-addressed email in your own mail application, sent to hello@fieldnotesg.com. Nothing is stored on this website, and no NRIC number, Singpass detail, or bank information is needed.</p>
 <p>Phone: +65 8396 3756<br>22 Orchard Road, #03-01, Singapore 238885</p>
 </div>
 <div>
@@ -1034,21 +1043,21 @@ PAGES["contact.html"] = (
 
 PAGES["thank-you.html"] = (
     "contact",
-    "Thank you | WorkNest SG",
-    "Thank you for contacting WorkNest SG.",
+    "Thank you | Fieldnote SG",
+    "Thank you for contacting Fieldnote SG.",
     f"""
 <section class="thanks"><div class="wrap narrow">
 <div class="thanks-card">
 <span class="thanks-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></span>
 <p class="eyebrow">Message ready</p>
-<h1>Thank you for getting in touch</h1>
-<p class="dek">Your message has been prepared in your email application, addressed to support@worknestsg.com. Once it is sent, it reaches the WorkNest SG team directly.</p>
+<h1>Thanks for writing in</h1>
+<p class="dek">Your message is ready in your email app, addressed to hello@fieldnotesg.com. Once you send it, it reaches the Fieldnote desk directly.</p>
 <ol class="thanks-steps">
 <li><span class="step-ico">{icon("contract")}</span><div><h2>Email prepared</h2><p>Your mail application opens with the name, topic, and message already filled in.</p></div></li>
 <li><span class="step-ico">{icon("book")}</span><div><h2>Read by our team</h2><p>Corrections and updated figures are checked against the official source before any article is revised.</p></div></li>
-<li><span class="step-ico">{icon("shield")}</span><div><h2>Reply by email</h2><p>Replies go to the email address in your message, and article revisions are recorded in the <a href="updates.html">editor's log</a>.</p></div></li>
+<li><span class="step-ico">{icon("shield")}</span><div><h2>Reply by email</h2><p>Replies go to the email address in your message, and article revisions are recorded in the <a href="updates.html">revision log</a>.</p></div></li>
 </ol>
-<p class="thanks-note">If your mail application did not open, the same message can be sent directly to <a href="mailto:support@worknestsg.com">support@worknestsg.com</a>. WorkNest SG does not accept job applications or CVs, and never asks for NRIC numbers, Singpass details, or payments.</p>
+<p class="thanks-note">If your mail application did not open, the same message can be sent directly to <a href="mailto:hello@fieldnotesg.com">hello@fieldnotesg.com</a>. Fieldnote SG does not accept job applications or CVs, and never asks for NRIC numbers, Singpass details, or payments.</p>
 <div class="btn-row center"><a class="btn btn-primary" href="index.html">Back to the homepage{icon("arrow")}</a><a class="btn btn-ghost" href="articles.html">All articles</a></div>
 </div>
 </div></section>
@@ -1062,8 +1071,8 @@ PAGES["thank-you.html"] = (
 
 PAGES["disclaimer.html"] = (
     "about",
-    "Disclaimer | WorkNest SG",
-    "WorkNest SG publishes general information about Singapore's job market. No employment or income is promised.",
+    "Disclaimer | Fieldnote SG",
+    "Fieldnote SG publishes general information about Singapore's job market. No employment or income is promised.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Disclaimer</p>
@@ -1071,7 +1080,7 @@ PAGES["disclaimer.html"] = (
 </div></header>
 <section class="tight"><div class="wrap narrow prose">
 <h2>General information</h2>
-<p>WorkNest SG publishes general information about Singapore's labour market, industries, training, and work arrangements. It is not an employment agency. It does not publish vacancies and does not recruit, screen, place, or introduce candidates.</p>
+<p>Fieldnote SG publishes general information about Singapore's labour market, industries, training, and work arrangements. It is not an employment agency. It does not publish vacancies and does not recruit, screen, place, or introduce candidates.</p>
 <h2>No outcome is promised</h2>
 <p>Nothing on this site promises an interview, a job, or any level of income. Hiring, pay, hours, and contract terms differ by employer and change over time. National statistics describe the market at the date cited and do not predict the outcome of any application.</p>
 <h2>Not professional advice</h2>
@@ -1079,7 +1088,7 @@ PAGES["disclaimer.html"] = (
 <h2>Sources and third parties</h2>
 <p>We cite public sources and link to official websites. We do not control those sites, are not responsible for their content, and are not affiliated with them.</p>
 <h2>Accuracy</h2>
-<p>Each article is dated, and the <a href="updates.html">editor's log</a> records the release behind it. Corrections can be sent through the <a href="contact.html">contact page</a>.</p>
+<p>Each article is dated, and the <a href="updates.html">revision log</a> records the release behind it. Corrections can be sent through the <a href="contact.html">contact page</a>.</p>
 <p>Use of the site is also covered by the <a href="terms.html">Terms of Service</a>.</p>
 </div></section>
 """,
@@ -1087,8 +1096,8 @@ PAGES["disclaimer.html"] = (
 
 PAGES["privacy.html"] = (
     "about",
-    "Privacy Policy | WorkNest SG",
-    "How WorkNest SG handles personal data under Singapore's Personal Data Protection Act 2012.",
+    "Privacy Policy | Fieldnote SG",
+    "How Fieldnote SG handles personal data under Singapore's Personal Data Protection Act 2012.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Privacy</p>
@@ -1096,9 +1105,9 @@ PAGES["privacy.html"] = (
 <p class="dek">Last updated: 19 November 2026</p>
 </div></header>
 <section class="tight"><div class="wrap narrow prose">
-<p>WorkNest SG ("we", "us") handles personal data in line with Singapore's Personal Data Protection Act 2012 (PDPA). This policy explains what happens when you use this website.</p>
+<p>Fieldnote SG ("we", "us") handles personal data in line with Singapore's Personal Data Protection Act 2012 (PDPA). This policy explains what happens when you use this website.</p>
 <h2>1. Who we are</h2>
-<p>WorkNest SG is an independent publication about Singapore's job market. It is not an employment agency and does not collect CVs for placement.</p>
+<p>Fieldnote SG is an independent publication about Singapore's job market. It is not an employment agency and does not collect CVs for placement.</p>
 <h2>2. Personal data we collect</h2>
 <p>The contact form does not send data to our server. It opens an email in your own mail application. A message may include your name, email address, and the content you choose to write. We do not ask for NRIC numbers, Singpass details, one-time passwords, bank details, or passwords.</p>
 <h2>3. Technical data</h2>
@@ -1119,15 +1128,15 @@ PAGES["privacy.html"] = (
 <h2>8. Your rights</h2>
 <p>You may request access to, or correction of, personal data we hold about you, or withdraw consent, by contacting our Data Protection Officer. We may need to verify your identity. If consent is withdrawn, we may be unable to continue handling the enquiry.</p>
 <h2>9. Other websites</h2>
-<p>Links to MOM, SWDA, CPF Board, MyCareersFuture, and other sites lead away from WorkNest SG. Their privacy practices are their own.</p>
+<p>Links to MOM, SWDA, CPF Board, MyCareersFuture, and other sites lead away from Fieldnote SG. Their privacy practices are their own.</p>
 <h2>10. Children</h2>
 <p>This site is intended for a general audience and is not directed at children. If you believe a child has sent us personal data, please contact us and we will delete it.</p>
 <h2>11. Changes</h2>
 <p>The current version of this policy is the one on this page, with the date shown above.</p>
 <h2>12. Contact</h2>
 <ul>
-<li>Data Protection Officer, WorkNest SG</li>
-<li>support@worknestsg.com</li>
+<li>Data Protection Officer, Fieldnote SG</li>
+<li>hello@fieldnotesg.com</li>
 <li>+65 8396 3756</li>
 <li>22 Orchard Road, #03-01, Singapore 238885</li>
 </ul>
@@ -1139,8 +1148,8 @@ PAGES["privacy.html"] = (
 
 PAGES["terms.html"] = (
     "about",
-    "Terms of Service | WorkNest SG",
-    "The terms that apply to the use of the WorkNest SG website, an independent publication about Singapore's job market.",
+    "Terms of Service | Fieldnote SG",
+    "The terms that apply to the use of the Fieldnote SG website, an independent publication about Singapore's job market.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Terms</p>
@@ -1148,11 +1157,11 @@ PAGES["terms.html"] = (
 <p class="dek">Last updated: 20 November 2026</p>
 </div></header>
 <section class="tight"><div class="wrap narrow prose">
-<p>These terms apply to the use of the WorkNest SG website ("the site"), operated by WorkNest SG ("we", "us"). Using the site means accepting these terms. Anyone who does not accept them may stop using the site at any time.</p>
+<p>These terms apply to the use of the Fieldnote SG website ("the site"), operated by Fieldnote SG ("we", "us"). Using the site means accepting these terms. Anyone who does not accept them may stop using the site at any time.</p>
 <h2>1. About the site</h2>
-<p>WorkNest SG is an independent publication about Singapore's labour market and the six main ways people work: full-time, part-time, hybrid, online, contract and project-based, and freelance. It is not the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, or any other government body, and it is not affiliated with them.</p>
+<p>Fieldnote SG is an independent publication about Singapore's labour market and the six main ways people work: full-time, part-time, hybrid, online, contract and project-based, and freelance. It is not the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, or any other government body, and it is not affiliated with them.</p>
 <h2>2. Not an employment agency</h2>
-<p>WorkNest SG is not an employment agency. It does not publish vacancies, accept job applications or CVs, or recruit, screen, place, or introduce candidates. No fee is charged to read the site, and WorkNest SG never asks for payment in return for a job, an interview, or a referral.</p>
+<p>Fieldnote SG is not an employment agency. It does not publish vacancies, accept job applications or CVs, or recruit, screen, place, or introduce candidates. No fee is charged to read the site, and Fieldnote SG never asks for payment in return for a job, an interview, or a referral.</p>
 <h2>3. General information only</h2>
 <p>Articles are general information and are not legal, financial, tax, or career advice for any individual situation. Nothing on the site promises an interview, a job, or any level of income. Figures describe the national market on the date stated and may have changed since. The <a href="disclaimer.html">Disclaimer</a> explains this in more detail.</p>
 <h2>4. Acceptable use</h2>
@@ -1164,13 +1173,13 @@ PAGES["terms.html"] = (
 <li>send messages that are unlawful, misleading, abusive, or that impersonate another person or organisation.</li>
 </ul>
 <h2>5. Intellectual property</h2>
-<p>Articles, illustrations, layout, and the WorkNest SG name and logo belong to WorkNest SG unless stated otherwise. Short quotations with a link back to the original article are welcome. Official statistics remain the property of the agencies that publish them and are credited in each article's sources.</p>
+<p>Articles, illustrations, layout, and the Fieldnote SG name and logo belong to Fieldnote SG unless stated otherwise. Short quotations with a link back to the original article are welcome. Official statistics remain the property of the agencies that publish them and are credited in each article's sources.</p>
 <h2>6. Links to other websites</h2>
 <p>The site links to MOM, SWDA, CPF Board, IRAS, MyCareersFuture, and other websites as sources. We do not control those websites and are not responsible for their content, availability, or privacy practices.</p>
 <h2>7. Accuracy and changes to content</h2>
-<p>We take reasonable care to report official figures accurately and record revisions in the <a href="updates.html">editor's log</a>. We may update, correct, or remove content at any time without notice.</p>
+<p>We take reasonable care to report official figures accurately and record revisions in the <a href="updates.html">revision log</a>. We may update, correct, or remove content at any time without notice.</p>
 <h2>8. Limitation of liability</h2>
-<p>To the extent permitted by law, WorkNest SG is not liable for any loss or damage arising from the use of, or reliance on, the site or its content, including decisions about employment, training, or finances. The site is provided "as is", and uninterrupted or error-free availability is not guaranteed.</p>
+<p>To the extent permitted by law, Fieldnote SG is not liable for any loss or damage arising from the use of, or reliance on, the site or its content, including decisions about employment, training, or finances. The site is provided "as is", and uninterrupted or error-free availability is not guaranteed.</p>
 <h2>9. Personal data</h2>
 <p>Personal data is handled under Singapore's Personal Data Protection Act 2012, as set out in the <a href="privacy.html">Privacy Policy</a> and the <a href="pdpa-notice.html">PDPA Notice</a>.</p>
 <h2>10. Changes to these terms</h2>
@@ -1179,8 +1188,8 @@ PAGES["terms.html"] = (
 <p>These terms are governed by the laws of Singapore, and the courts of Singapore have jurisdiction over any dispute arising from them.</p>
 <h2>12. Contact</h2>
 <ul>
-<li>WorkNest SG</li>
-<li>support@worknestsg.com</li>
+<li>Fieldnote SG</li>
+<li>hello@fieldnotesg.com</li>
 <li>+65 8396 3756</li>
 <li>22 Orchard Road, #03-01, Singapore 238885</li>
 </ul>
@@ -1190,8 +1199,8 @@ PAGES["terms.html"] = (
 
 PAGES["pdpa-notice.html"] = (
     "about",
-    "PDPA Notice | WorkNest SG",
-    "How WorkNest SG collects, uses, and discloses personal data under Singapore's Personal Data Protection Act 2012.",
+    "PDPA Notice | Fieldnote SG",
+    "How Fieldnote SG collects, uses, and discloses personal data under Singapore's Personal Data Protection Act 2012.",
     """
 <header class="post-head"><div class="wrap narrow">
 <p class="eyebrow">Personal data</p>
@@ -1199,9 +1208,9 @@ PAGES["pdpa-notice.html"] = (
 <p class="dek">Last updated: 20 November 2026</p>
 </div></header>
 <section class="tight"><div class="wrap narrow prose">
-<p>This notice is issued under Singapore's Personal Data Protection Act 2012 (PDPA). It sets out the purposes for which WorkNest SG collects, uses, and discloses personal data, and how individuals can reach our Data Protection Officer. The full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+<p>This notice is issued under Singapore's Personal Data Protection Act 2012 (PDPA). It sets out the purposes for which Fieldnote SG collects, uses, and discloses personal data, and how individuals can reach our Data Protection Officer. The full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
 <h2>1. Personal data collected</h2>
-<p>WorkNest SG collects personal data only when someone chooses to contact us. The contact form opens an email in the visitor's own mail application; nothing is sent to our server until that email is sent. A message may include:</p>
+<p>Fieldnote SG collects personal data only when someone chooses to contact us. The contact form opens an email in the visitor's own mail application; nothing is sent to our server until that email is sent. A message may include:</p>
 <ul>
 <li>name;</li>
 <li>email address;</li>
@@ -1217,17 +1226,17 @@ PAGES["pdpa-notice.html"] = (
 </ul>
 <p>Personal data is not sold, not used for marketing without separate consent, and not used for recruitment or job placement.</p>
 <h2>3. Consent</h2>
-<p>Sending an email to WorkNest SG means consenting to the collection, use, and disclosure of the personal data in it for the purposes above. Consent may be withdrawn at any time by writing to our Data Protection Officer. If consent is withdrawn, we may be unable to continue handling the enquiry.</p>
+<p>Sending an email to Fieldnote SG means consenting to the collection, use, and disclosure of the personal data in it for the purposes above. Consent may be withdrawn at any time by writing to our Data Protection Officer. If consent is withdrawn, we may be unable to continue handling the enquiry.</p>
 <h2>4. Disclosure to third parties</h2>
 <p>Personal data is disclosed only to our email service provider as needed to receive and answer messages, where the law requires it, or with consent. Where that provider stores data outside Singapore, we take reasonable steps to ensure a standard of protection comparable to the PDPA.</p>
 <h2>5. Protection and retention</h2>
 <p>We take reasonable security arrangements to protect personal data. Messages are kept only as long as needed to handle the enquiry or as required by law, and are then deleted or anonymised.</p>
 <h2>6. Access and correction</h2>
-<p>Individuals may request access to, or correction of, the personal data WorkNest SG holds about them. We may need to verify identity before acting on a request and aim to respond within 30 days.</p>
+<p>Individuals may request access to, or correction of, the personal data Fieldnote SG holds about them. We may need to verify identity before acting on a request and aim to respond within 30 days.</p>
 <h2>7. Data Protection Officer</h2>
 <ul>
-<li>Data Protection Officer, WorkNest SG</li>
-<li>support@worknestsg.com</li>
+<li>Data Protection Officer, Fieldnote SG</li>
+<li>hello@fieldnotesg.com</li>
 <li>+65 8396 3756</li>
 <li>22 Orchard Road, #03-01, Singapore 238885</li>
 </ul>
@@ -1246,8 +1255,8 @@ def main() -> None:
         _, current = CATEGORY_HUB[p["category"]]
         if p["slug"] == "market.html":
             current = "market"
-        write(p["slug"], f'{p["title"]} | WorkNest SG', p["description"], current, render_post(p))
-    favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#1f5a4f"/><path d="M6 16.5 16 7l10 9.5" stroke="#f6f3ec" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M9.5 15v9h13v-9" fill="#f6f3ec"/><circle cx="16" cy="19.5" r="2.4" fill="#c4553a"/></svg>"""
+        write(p["slug"], f'{p["title"]} | Fieldnote SG', p["description"], current, render_post(p))
+    favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1a365d"/><path d="M9 7h12v18H9z" fill="#eef3f8"/><path d="M12 7v18" stroke="#1a365d" stroke-width="1.6"/><path d="M15 12h5M15 16h5M15 20h3.5" stroke="#1a365d" stroke-width="1.5" stroke-linecap="round"/></svg>"""
     (ROOT / "favicon.svg").write_text(favicon, encoding="utf-8")
     print(f"Wrote site to {ROOT}")
 

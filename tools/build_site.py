@@ -58,7 +58,7 @@ def chrome(title: str, description: str, current: str, main: str, noindex: bool 
 <a class="brand" href="index.html">{BRAND}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span class="bars"></span></button>
 <ul id="nav-list">{nav_html(current)}</ul>
-<a class="nav-cta" href="#compare">Compare now</a>
+<a class="nav-cta" href="#compare">Open tool</a>
 </div></header>
 <main id="main">
 {main}
@@ -835,72 +835,49 @@ PAGES = {}
 
 PAGES["index.html"] = (
     "home",
-    "Workpick SG — compare six Singapore work arrangements",
-    "Compare full-time, part-time, hybrid, online, contract, and freelance work in Singapore side by side, using the latest Ministry of Manpower figures.",
+    "Workpick SG — pick a Singapore work arrangement",
+    "A comparison tool for full-time, part-time, hybrid, online, contract, and freelance work in Singapore.",
     f"""
-<section class="hero hero-compare">
-<div class="wrap hero-stage">
-<div class="hero-copy">
+<section class="tool-shell">
+<header class="tool-top wrap">
+<div>
 <p class="brand-hero">Workpick SG</p>
-<span class="hero-rule" aria-hidden="true"></span>
-<h1>Compare six work<br>arrangements side by side.</h1>
-<p class="hero-lede">Hours, CPF status, and where each arrangement shows up — so you can pick one to read in depth.</p>
-<div class="btn-row"><a class="btn btn-primary" href="#compare">Open the comparison</a><a class="btn btn-ghost" href="market.html">Q3 2026 context</a></div>
+<h1>Pick an arrangement. See the trade-offs.</h1>
 </div>
-<p class="hero-meta"><span>Updated 19 November 2026</span><span>MOM · CPF · SWDA</span></p>
+<p class="tool-updated">Data current to 19 Nov 2026 · MOM / CPF</p>
+</header>
+
+<section id="compare" class="tool-panel wrap">
+<div class="tool-filters" role="list">
+<span class="tool-label">Filter by need</span>
+<a class="tool-chip" href="full-time-work.html">Standard week</a>
+<a class="tool-chip" href="part-time-work.html">Fewer hours</a>
+<a class="tool-chip" href="hybrid-work.html">Office + remote</a>
+<a class="tool-chip" href="online-work.html">Online delivery</a>
+<a class="tool-chip" href="contract-work.html">Fixed end date</a>
+<a class="tool-chip" href="freelance-work.html">Outside employment</a>
 </div>
+{compare_table()}
+<p class="tool-note">This table is a scanner, not a job board. Figures describe the national market on the date stated.</p>
 </section>
 
-<section id="compare" class="compare-band"><div class="wrap">
-<div class="sec-head reveal"><p class="eyebrow">Side by side</p><h2>Start with the differences that matter</h2><p>Scan the table first. Then open the arrangement you are actually weighing.</p></div>
-{compare_table()}
-</div></section>
-
-<section id="explore" class="explore"><div class="wrap">
-<div class="sec-head reveal"><p class="eyebrow">Next step</p><h2>Read one arrangement in full</h2><p>Each note covers where it shows up, how it is set up, and one market figure.</p></div>
+<section class="tool-split wrap">
+<div>
+<p class="eyebrow">Deep dive</p>
+<h2>Open one row for the full note</h2>
+<p>Each arrangement has legal setup details and where it shows up in late 2026.</p>
+</div>
 {explorer()}
-</div></section>
+</section>
 
-<section class="ledger"><div class="wrap ledger-grid">
-<div class="ledger-copy reveal">
-<p class="eyebrow">Market context</p>
-<h2>Q3 2026 numbers behind the table</h2>
-<p>Use these figures as context for the comparison — not as a promise about any single role.</p>
-<div class="counters">
-<div><b data-count="2.0" data-suffix="%">2.0%</b><span>Overall unemployment, September</span></div>
-<div><b data-count="27700" data-prefix="+">+27,700</b><span>Employment growth, Q3</span></div>
-<div><b data-count="68600">68,600</b><span>Job vacancies, June</span></div>
-<div><b data-count="42.3" data-suffix="%">42.3%</b><span>Firms expecting to hire</span></div>
+<section class="tool-footer-cta wrap">
+<div>
+<h2>Before you apply</h2>
+<p>Run the ad checklist once you have an arrangement in mind.</p>
 </div>
-<a class="text-link" href="market.html">Full market brief{icon("arrow")}</a>
-</div>
-{bar_chart()}
-</div></section>
-
-<section class="sectors"><div class="wrap">
-<div class="sec-head split-head reveal"><div><p class="eyebrow">Industries</p><h2>Which sectors favour which arrangements</h2></div><a class="text-link" href="industries.html">All industry notes{icon("arrow")}</a></div>
-{sector_cards(INDUSTRY_POSTS)}
-</div></section>
-
-<section class="guides-band"><div class="wrap guides-grid">
-<article class="guide-col reveal">
-<p class="eyebrow">Before you apply</p>
-<h2>{BY_SLUG["applying.html"]["card_title"]}</h2>
-<p>{BY_SLUG["applying.html"]["dek"]}</p>
-<a class="text-link" href="applying.html">Read the checklist{icon("arrow")}</a>
-</article>
-<article class="guide-col accent reveal">
-<p class="eyebrow">Before you apply</p>
-<h2>{BY_SLUG["skills.html"]["card_title"]}</h2>
-<p>{BY_SLUG["skills.html"]["dek"]}</p>
-<a class="text-link" href="skills.html">Read the credit note{icon("arrow")}</a>
-</article>
-</div></section>
-
-<section class="faq"><div class="wrap faq-grid">
-<div class="reveal"><p class="eyebrow">Quick answers</p><h2>Compare questions, answered short</h2><p>Drawn from the notes. Open an arrangement above for the longer version.</p></div>
-<div class="faq-list">{faq()}</div>
-</div></section>
+<a class="btn btn-primary" href="applying.html">Ad checklist</a>
+</section>
+</section>
 """,
 )
 

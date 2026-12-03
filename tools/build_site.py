@@ -835,27 +835,28 @@ PAGES = {}
 
 PAGES["index.html"] = (
     "home",
-    "Workpick SG — pick a Singapore work arrangement",
-    "A comparison tool for full-time, part-time, hybrid, online, contract, and freelance work in Singapore.",
+    "Compare full-time, part-time, hybrid, online, contract & freelance work in Singapore | Workpick SG",
+    "Side-by-side comparison of full-time, part-time, hybrid, online, contract, and freelance work in Singapore, using the latest MOM and CPF figures.",
     f"""
 <section class="tool-shell">
 <header class="tool-top wrap">
 <div>
 <p class="brand-hero">Workpick SG</p>
-<h1>Pick an arrangement. See the trade-offs.</h1>
+<h1>Compare <span>full-time</span>, <span>part-time</span>, <span>hybrid</span>, <span>online</span>, <span>contract</span> &amp; <span>freelance</span> work in Singapore</h1>
+<p class="tool-lede">Hours, CPF status, and where each kind of work shows up — in one table.</p>
 </div>
 <p class="tool-updated">Data current to 19 Nov 2026 · MOM / CPF</p>
 </header>
 
 <section id="compare" class="tool-panel wrap">
 <div class="tool-filters" role="list">
-<span class="tool-label">Filter by need</span>
-<a class="tool-chip" href="full-time-work.html">Standard week</a>
-<a class="tool-chip" href="part-time-work.html">Fewer hours</a>
-<a class="tool-chip" href="hybrid-work.html">Office + remote</a>
-<a class="tool-chip" href="online-work.html">Online delivery</a>
-<a class="tool-chip" href="contract-work.html">Fixed end date</a>
-<a class="tool-chip" href="freelance-work.html">Outside employment</a>
+<span class="tool-label">Jump to a type</span>
+<a class="tool-chip" href="full-time-work.html">Full-time</a>
+<a class="tool-chip" href="part-time-work.html">Part-time</a>
+<a class="tool-chip" href="hybrid-work.html">Hybrid</a>
+<a class="tool-chip" href="online-work.html">Online</a>
+<a class="tool-chip" href="contract-work.html">Contract</a>
+<a class="tool-chip" href="freelance-work.html">Freelance</a>
 </div>
 {compare_table()}
 <p class="tool-note">This table is a scanner, not a job board. Figures describe the national market on the date stated.</p>
@@ -864,8 +865,8 @@ PAGES["index.html"] = (
 <section class="tool-split wrap">
 <div>
 <p class="eyebrow">Deep dive</p>
-<h2>Open one row for the full note</h2>
-<p>Each arrangement has legal setup details and where it shows up in late 2026.</p>
+<h2>Need more than the table?</h2>
+<p>Open a work type for the legal setup and the late-2026 market note.</p>
 </div>
 {explorer()}
 </section>

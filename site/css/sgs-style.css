@@ -399,7 +399,7 @@ textarea{min-height:140px;resize:vertical}
 .compare-table{width:100%;border-collapse:collapse;min-width:720px;font-size:.95rem}
 .compare-table th,.compare-table td{text-align:left;padding:1.05rem 1.1rem;border-bottom:1px solid var(--line);vertical-align:top}
 .compare-table thead th{background:#0f3d3e;color:#fff;font:700 .78rem/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
-.compare-table tbody th{font:600 1.05rem/1.3 var(--f-head);white-space:nowrap}
+.compare-table tbody th{background:#fff;color:var(--ink);font:600 1.05rem/1.3 var(--f-head);white-space:nowrap;text-transform:none;letter-spacing:0;font-size:1.05rem}
 .compare-table tbody th a{color:var(--ink);text-decoration:none}
 .compare-table tbody th a:hover{color:#1f6a64}
 .compare-table tbody tr:hover td,.compare-table tbody tr:hover th{background:#e7f4f0}

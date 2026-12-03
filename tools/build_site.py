@@ -950,10 +950,10 @@ PAGES["index.html"] = (
 <section class="bx-band">
 <div class="wrap bx-band-inner">
 <div>
-<h2>Want the longer note for one type?</h2>
-<p>Open the work types series for setup details on each arrangement.</p>
+<h2>Have a correction or an idea?</h2>
+<p>Use the contact form to send updated figures, questions, or notes for future articles.</p>
 </div>
-<a class="btn btn-primary" href="work-options.html">Open work types</a>
+<a class="btn btn-primary" href="contact.html">Get in touch</a>
 </div>
 </section>
 
@@ -1032,7 +1032,7 @@ PAGES["articles.html"] = (
 <h1>All articles</h1>
 <p class="dek">Every article published on Workpick SG, grouped by section. All articles were last reviewed on {PUBLISHED}.</p>
 </div></header>
-<section class="tight"><div class="wrap narrow">
+<section class="tight"><div class="wrap">
 {archive_group("Market review", [BY_SLUG["market.html"]])}
 {archive_group("Work types series", WORK_POSTS)}
 {archive_group("Industry reports", INDUSTRY_POSTS)}
@@ -1046,12 +1046,12 @@ PAGES["updates.html"] = (
     "Revision log | Workpick SG",
     "A record of revisions to Workpick SG articles and the official releases behind them.",
     """
-<header class="post-head"><div class="wrap narrow">
+<header class="post-head"><div class="wrap">
 <p class="eyebrow">Revision log</p>
 <h1>Revisions and the releases behind them</h1>
 <p class="dek">Articles are revised when an official release changes the picture. Each entry records what changed and why.</p>
 </div></header>
-<section class="tight"><div class="wrap narrow">
+<section class="tight"><div class="wrap">
 <ul class="log">
 <li><time datetime="2026-11-19">19 November 2026</time>
 <p>Launch of Workpick SG, including the quarterly market review, the six-part work types series, six industry reports, and two practical guides.</p>
@@ -1069,7 +1069,7 @@ PAGES["about.html"] = (
     "About Workpick SG",
     "Workpick SG is an independent Singapore desk on work arrangements and the job market, written from official labour figures.",
     """
-<header class="post-head"><div class="wrap narrow">
+<header class="post-head"><div class="wrap">
 <p class="eyebrow">About</p>
 <h1>About Workpick SG</h1>
 <p class="dek">A plain-language desk on how full-time, part-time, hybrid, online, contract, project-based, and freelance work are faring in Singapore's job market.</p>
@@ -1099,12 +1099,12 @@ PAGES["about.html"] = (
 PAGES["contact.html"] = (
     "contact",
     "Contact Workpick SG",
-    "Contact Workpick SG with corrections, updated figures, or topic suggestions. Workpick SG does not accept job applications.",
+    "Contact Workpick SG with corrections, updated figures, or ideas for future notes.",
     """
-<header class="post-head"><div class="wrap narrow">
+<header class="post-head"><div class="wrap">
 <p class="eyebrow">Contact</p>
 <h1>Say hello</h1>
-<p class="dek">Send corrections, updated figures, or ideas for future notes. Job applications and CVs should be sent directly to employers; we are unable to forward them.</p>
+<p class="dek">Send corrections, updated figures, or ideas for future notes.</p>
 </div></header>
 <section class="tight"><div class="wrap split">
 <div>
@@ -1129,7 +1129,7 @@ PAGES["thank-you.html"] = (
     "Thank you | Workpick SG",
     "Thank you for contacting Workpick SG.",
     f"""
-<section class="thanks"><div class="wrap narrow">
+<section class="thanks"><div class="wrap">
 <div class="thanks-card">
 <span class="thanks-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></span>
 <p class="eyebrow">Message ready</p>
@@ -1157,11 +1157,11 @@ PAGES["disclaimer.html"] = (
     "Disclaimer | Workpick SG",
     "Workpick SG publishes general information about Singapore's job market. No employment or income is promised.",
     """
-<header class="post-head"><div class="wrap narrow">
+<header class="post-head"><div class="wrap">
 <p class="eyebrow">Disclaimer</p>
 <h1>Disclaimer</h1>
 </div></header>
-<section class="tight"><div class="wrap narrow prose">
+<section class="tight"><div class="wrap prose">
 <h2>General information</h2>
 <p>Workpick SG publishes general information about Singapore's labour market, industries, training, and work arrangements. It is not an employment agency. It does not publish vacancies and does not recruit, screen, place, or introduce candidates.</p>
 <h2>No outcome is promised</h2>
@@ -1182,12 +1182,12 @@ PAGES["privacy.html"] = (
     "Privacy Policy | Workpick SG",
     "How Workpick SG handles personal data under Singapore's Personal Data Protection Act 2012.",
     """
-<header class="post-head"><div class="wrap narrow">
+<header class="post-head"><div class="wrap">
 <p class="eyebrow">Privacy</p>
 <h1>Privacy Policy</h1>
 <p class="dek">Last updated: 19 November 2026</p>
 </div></header>
-<section class="tight"><div class="wrap narrow prose">
+<section class="tight"><div class="wrap prose">
 <p>Workpick SG ("we", "us") handles personal data in line with Singapore's Personal Data Protection Act 2012 (PDPA). This policy explains what happens when you use this website.</p>
 <h2>1. Who we are</h2>
 <p>Workpick SG is an independent publication about Singapore's job market. It is not an employment agency and does not collect CVs for placement.</p>
@@ -1234,12 +1234,12 @@ PAGES["terms.html"] = (
     "Terms of Service | Workpick SG",
     "The terms that apply to the use of the Workpick SG website, an independent publication about Singapore's job market.",
     """
-<header class="post-head"><div class="wrap narrow">
+<header class="post-head"><div class="wrap">
 <p class="eyebrow">Terms</p>
 <h1>Terms of Service</h1>
 <p class="dek">Last updated: 20 November 2026</p>
 </div></header>
-<section class="tight"><div class="wrap narrow prose">
+<section class="tight"><div class="wrap prose">
 <p>These terms apply to the use of the Workpick SG website ("the site"), operated by Workpick SG ("we", "us"). Using the site means accepting these terms. Anyone who does not accept them may stop using the site at any time.</p>
 <h2>1. About the site</h2>
 <p>Workpick SG is an independent publication about Singapore's labour market and the six main ways people work: full-time, part-time, hybrid, online, contract and project-based, and freelance. It is not the Ministry of Manpower, the Skills and Workforce Development Agency, CPF Board, or any other government body, and it is not affiliated with them.</p>
@@ -1285,12 +1285,12 @@ PAGES["pdpa-notice.html"] = (
     "PDPA Notice | Workpick SG",
     "How Workpick SG collects, uses, and discloses personal data under Singapore's Personal Data Protection Act 2012.",
     """
-<header class="post-head"><div class="wrap narrow">
+<header class="post-head"><div class="wrap">
 <p class="eyebrow">Personal data</p>
 <h1>PDPA Notice</h1>
 <p class="dek">Last updated: 20 November 2026</p>
 </div></header>
-<section class="tight"><div class="wrap narrow prose">
+<section class="tight"><div class="wrap prose">
 <p>This notice is issued under Singapore's Personal Data Protection Act 2012 (PDPA). It sets out the purposes for which Workpick SG collects, uses, and discloses personal data, and how individuals can reach our Data Protection Officer. The full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
 <h2>1. Personal data collected</h2>
 <p>Workpick SG collects personal data only when someone chooses to contact us. The contact form opens an email in the visitor's own mail application; nothing is sent to our server until that email is sent. A message may include:</p>

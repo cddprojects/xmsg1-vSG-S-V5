@@ -889,7 +889,7 @@ PAGES["index.html"] = (
 <div class="wrap">
 <div class="lp-section-head">
 <p class="eyebrow">What you get</p>
-<h2>The differences between six ways of working, in plain words</h2>
+<h2>The differences between six ways of working</h2>
 <p>Full-time, part-time, hybrid, online, contract, and freelance — compared by hours, CPF status, and where each usually shows up.</p>
 </div>
 <div class="lp-feature-grid">
